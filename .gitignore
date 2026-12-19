@@ -18,5 +18,6 @@ static/media/_sources/
 .playwright-mcp/
 __pycache__/
 
-# Camera originals, about 25 MB each
+# Original headshots, before cropping and converting to .webp
 *.ARW
+src/assets/people/IMG_*
