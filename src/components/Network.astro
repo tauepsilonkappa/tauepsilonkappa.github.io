@@ -1,0 +1,80 @@
+---
+import type { ImageMetadata } from "astro";
+
+const files = import.meta.glob<{ default: ImageMetadata }>("../assets/companies/*.svg", { eager: true });
+
+// `size` is the display width in px, tuned so the logos look evenly weighted.
+const companies = [
+  { file: "google", name: "Google", size: 58 },
+  { file: "meta", name: "Meta", size: 84 },
+  { file: "aws", name: "Amazon Web Services", size: 88 },
+  { file: "jpmorgan-chase", name: "JPMorgan Chase", size: 168 },
+  { file: "netflix", name: "Netflix", size: 120 },
+  { file: "ford", name: "Ford", size: 124 },
+  { file: "siemens", name: "Siemens", size: 150 },
+  { file: "spacex", name: "SpaceX", size: 150 },
+  { file: "IBM", name: "IBM", size: 74 },
+  { file: "datadog", name: "Datadog", size: 62 },
+  { file: "att", name: "AT&T", size: 46 },
+  { file: "paypal", name: "PayPal", size: 62 },
+  { file: "p-g", name: "Procter & Gamble", size: 96 },
+  { file: "walmart", name: "Walmart", size: 66 },
+  { file: "home-depot", name: "The Home Depot", size: 66 },
+  { file: "chase", name: "Chase", size: 136 },
+  { file: "pnc", name: "PNC", size: 136 },
+  { file: "dte-energy", name: "DTE Energy", size: 130 },
+  { file: "fanuc", name: "FANUC", size: 130 },
+  { file: "detroit-tigers", name: "Detroit Tigers", size: 72 },
+].map((c) => ({ ...c, src: files[`../assets/companies/${c.file}.svg`].default.src }));
+---
+
+<section class="section wrap">
+  <h2>Our network: where we are now</h2>
+  <ul>
+    {
+      companies.map(({ name, size, src }) => (
+        <li>
+          <img src={src} alt={name} style={`width: ${size}px`} loading="lazy" />
+        </li>
+      ))
+    }
+  </ul>
+</section>
+
+<style>
+  h2 {
+    text-align: center;
+  }
+
+  ul {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 28px 24px;
+    margin: 56px 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  li {
+    display: grid;
+    grid-template-rows: 100%;
+    place-items: center;
+    height: 88px;
+  }
+
+  @media (max-width: 860px) {
+    ul {
+      grid-template-columns: repeat(3, 1fr);
+    }
+
+    img {
+      max-width: 100%;
+    }
+  }
+
+  @media (max-width: 480px) {
+    ul {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+</style>

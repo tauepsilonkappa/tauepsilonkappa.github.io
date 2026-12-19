@@ -15,5 +15,5 @@ npm run build    # build into dist/
 - `src/assets/people/`: headshots
 
 To add a member, put their photo in `src/assets/people/` and add an entry to
-`src/data/members.json`. For a new pledge class, also add it to the list in
-`src/content.config.ts`.
+`src/data/members.json`. For a new pledge class, also add it to the lists in
+`src/content.config.ts` and `src/pages/members.astro`.

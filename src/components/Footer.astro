@@ -1,8 +1,60 @@
+---
+import { Image } from "astro:assets";
+import logo from "../assets/tekPics/tekWhite.png";
+---
+
 <footer>
-  <ul>
-    <li><a href="mailto:tauepsilonkappa@umich.edu">Email</a></li>
-    <li><a href="https://www.linkedin.com/company/tau-epsilon-kappa">LinkedIn</a></li>
-    <li><a href="https://www.instagram.com/tekumich/">Instagram</a></li>
-  </ul>
-  <p>&copy; {new Date().getFullYear()} Tau Epsilon Kappa, Alpha Chapter, University of Michigan</p>
+  <div class="wrap">
+    <Image src={logo} alt="Tau Epsilon Kappa" height={72} densities={[1, 2]} />
+    <p>
+      &copy; {new Date().getFullYear()} Tau Epsilon Kappa, Alpha Chapter,
+      University of Michigan
+    </p>
+    <ul>
+      <li><a href="mailto:tauepsilonkappa@umich.edu">Email</a></li>
+      <li><a href="https://www.linkedin.com/company/tau-epsilon-kappa">LinkedIn</a></li>
+      <li><a href="https://www.instagram.com/tekumich/">Instagram</a></li>
+    </ul>
+  </div>
 </footer>
+
+<style>
+  footer {
+    padding-block: 40px;
+    background: var(--navy);
+    color: var(--white);
+  }
+
+  .wrap {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px 40px;
+  }
+
+  img {
+    width: auto;
+    height: 72px;
+  }
+
+  p {
+    font-size: 0.9375rem;
+  }
+
+  ul {
+    display: flex;
+    gap: 24px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  a {
+    color: inherit;
+  }
+
+  :focus-visible {
+    outline-color: var(--white);
+  }
+</style>

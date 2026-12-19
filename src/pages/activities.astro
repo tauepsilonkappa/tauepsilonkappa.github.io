@@ -1,7 +1,23 @@
 ---
+import googleHq from "../assets/tekPics/google-hq-w25.webp";
+import soccer from "../assets/W26RushPics/Soccer.webp";
+import study from "../assets/W26RushPics/Study.webp";
+import Hero from "../components/Hero.astro";
 import Layout from "../layouts/Layout.astro";
 ---
 
 <Layout title="Activities">
-  <h1>Activities</h1>
+  <Hero
+    title="What we do"
+    photos={[
+      { src: googleHq, alt: "Members visiting a Google office" },
+      { src: soccer, alt: "Intramural soccer team in maize shirts" },
+      { src: study, alt: "Members studying around a table" },
+    ]}
+  >
+    <p>
+      Resume workshops, mock interviews, and company info sessions. Dinners, game
+      nights, and holiday parties. And someone to study with before a big exam.
+    </p>
+  </Hero>
 </Layout>

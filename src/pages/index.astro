@@ -1,7 +1,156 @@
 ---
+import alphaClass from "../assets/tekPics/alphaClass.webp";
+import boys from "../assets/tekPics/boys.webp";
+import foundingClass from "../assets/tekPics/foundingClass.webp";
+import googleHq from "../assets/tekPics/google-hq-w25.webp";
+import groupHouse from "../assets/tekPics/group-house-w25.webp";
+import groupPic from "../assets/tekPics/GroupPic.webp";
+import meeting from "../assets/tekPics/meeting.webp";
+import retreat from "../assets/tekPics/retreat-w25.webp";
+import rushees from "../assets/tekPics/rushees-f24.webp";
+import seniors from "../assets/tekPics/Senior2025.webp";
+import formal from "../assets/tekPics/tek9.webp";
+import bance from "../assets/W26RushPics/Bance.webp";
+import headshots from "../assets/W26RushPics/Headshot223.webp";
+import initiation from "../assets/W26RushPics/Initiation.webp";
+import cabin from "../assets/W26RushPics/Retreat.webp";
+import soccer from "../assets/W26RushPics/Soccer.webp";
+import study from "../assets/W26RushPics/Study.webp";
+import Hero from "../components/Hero.astro";
+import Network from "../components/Network.astro";
+import PhotoBanner from "../components/PhotoBanner.astro";
 import Layout from "../layouts/Layout.astro";
+
+const rows = [
+  [
+    { src: groupPic, alt: "The chapter in business attire" },
+    { src: soccer, alt: "Intramural soccer team in maize shirts" },
+    { src: googleHq, alt: "Members visiting a Google office" },
+    { src: bance, alt: "Members dressed in denim and cowboy hats" },
+    { src: seniors, alt: "Graduating seniors in caps and gowns" },
+    { src: cabin, alt: "Members together in a cabin kitchen" },
+    { src: meeting, alt: "Chapter meeting in a lecture hall" },
+  ],
+  [
+    { src: retreat, alt: "Chapter retreat among the pines" },
+    { src: alphaClass, alt: "Alpha Class on a staircase" },
+    { src: initiation, alt: "New members in front of the painted rock" },
+    { src: formal, alt: "Members dressed up under string lights" },
+    { src: study, alt: "Members studying around a table" },
+    { src: groupHouse, alt: "Members on a front porch" },
+    { src: rushees, alt: "Members and rushees outside on campus" },
+  ],
+];
+
+const values = [
+  {
+    title: "Integrity",
+    text: "We hold to our morals and values. Honesty and accountability matter here, because each of us reflects on the fraternity as a whole.",
+  },
+  {
+    title: "Diversity, equity, and inclusion",
+    text: "Different backgrounds, perspectives, cultures, and experiences make us more innovative. We want to change the technology industry for the better.",
+  },
+  {
+    title: "Excellence",
+    text: "Our brothers are dedicated students, leaders in the areas they care about, and role models who bring others along with them.",
+  },
+];
 ---
 
 <Layout>
-  <h1>Tau Epsilon Kappa</h1>
+  <Hero
+    title="Tau Epsilon Kappa"
+    photos={[
+      { src: foundingClass, alt: "The founding class on a staircase" },
+      { src: headshots, alt: "Members in business attire taking a selfie" },
+      { src: boys, alt: "Three members in suits" },
+    ]}
+  >
+    <p>
+      The professional technology fraternity at the University of Michigan. We
+      build careers, technical skills, and friendships that outlast college.
+    </p>
+    <div class="actions">
+      <a class="button solid" href="/members/">Meet the members</a>
+      <a class="button" href="/rush/">Rush TEK</a>
+    </div>
+  </Hero>
+
+  <section class="section wrap about">
+    <h2>A community of driven, like-minded students</h2>
+    <div>
+      <p>
+        Tau Epsilon Kappa is a co-ed fraternity committed to professional and
+        technical development, and to the social and academic growth of our
+        brothers.
+      </p>
+      <p>
+        Members explore their technical interests, support each other in and out
+        of class, and use what they learn to help the wider community.
+      </p>
+    </div>
+  </section>
+
+  <PhotoBanner rows={rows} />
+
+  <section class="section wrap">
+    <h2>What we stand for</h2>
+    <div class="values">
+      {
+        values.map(({ title, text }) => (
+          <div>
+            <h3>{title}</h3>
+            <p>{text}</p>
+          </div>
+        ))
+      }
+    </div>
+  </section>
+
+  <div class="tinted"><Network /></div>
 </Layout>
+
+<style>
+  .about {
+    display: grid;
+    grid-template-columns: 1.1fr 1fr;
+    gap: 32px 64px;
+  }
+
+  .about p + p {
+    margin-top: 16px;
+  }
+
+  .about p {
+    font-size: 1.1875rem;
+  }
+
+  .values {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 32px 48px;
+    margin-top: 48px;
+  }
+
+  .values > div {
+    padding-top: 20px;
+    border-top: 3px solid var(--navy);
+  }
+
+  h3 {
+    margin-bottom: 12px;
+    font-size: 1.5rem;
+  }
+
+  .tinted {
+    border-top: 1px solid var(--line);
+  }
+
+  @media (max-width: 860px) {
+    .about,
+    .values {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

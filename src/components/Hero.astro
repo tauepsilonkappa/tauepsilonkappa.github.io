@@ -1,0 +1,187 @@
+---
+import type { ImageMetadata } from "astro";
+import { Image } from "astro:assets";
+import Circuit from "./Circuit.astro";
+
+interface Props {
+  title: string;
+  photos: { src: ImageMetadata; alt: string }[];
+}
+
+const { title, photos } = Astro.props;
+---
+
+<section class="hero">
+  <div class="art" aria-hidden="true">
+    <span class="orb one"></span>
+    <span class="orb two"></span>
+    <span class="orb three"></span>
+    <div class="trace left"><Circuit /></div>
+    <div class="trace right"><Circuit /></div>
+  </div>
+  <div class="wrap">
+    <div class="copy">
+      <h1>{title}</h1>
+      <slot />
+    </div>
+    <div class="photos">
+      {
+        photos.map(({ src, alt }) => (
+          <div class="polaroid">
+            <Image src={src} alt={alt} width={320} height={300} densities={[1, 2]} fit="cover" loading="eager" />
+          </div>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<style>
+  .hero {
+    position: relative;
+    display: grid;
+    align-items: center;
+    min-height: calc(100svh - var(--header));
+    padding-block: 48px;
+    overflow: hidden;
+    isolation: isolate;
+  }
+
+  .art {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    mask-image: linear-gradient(transparent, #000 8%, #000 75%, transparent);
+  }
+
+  .orb {
+    position: absolute;
+    border-radius: 50%;
+    background: linear-gradient(200deg, rgb(41 55 134 / 3%) 25%, rgb(41 55 134 / 24%));
+    filter: blur(10px);
+  }
+
+  .one {
+    top: -14%;
+    left: 15%;
+    width: 480px;
+    height: 480px;
+    transform: rotate(60deg);
+  }
+
+  .two {
+    bottom: -22%;
+    left: -8%;
+    width: 460px;
+    height: 460px;
+  }
+
+  .three {
+    right: 2%;
+    bottom: -16%;
+    width: 400px;
+    height: 400px;
+  }
+
+  .trace {
+    position: absolute;
+    top: 0;
+    height: 100%;
+    color: rgb(41 55 134 / 15%);
+  }
+
+  .trace :global(svg) {
+    display: block;
+    height: 100%;
+  }
+
+  .left {
+    left: 0;
+  }
+
+  .right {
+    right: 0;
+    transform: scaleX(-1);
+  }
+
+  .wrap {
+    display: grid;
+    grid-template-columns: 1.1fr 1fr;
+    align-items: center;
+    gap: 48px;
+    width: 100%;
+  }
+
+  h1 {
+    font-size: clamp(3rem, 6.4vw, 5.75rem);
+  }
+
+  .copy :global(p) {
+    max-width: 34em;
+    margin-top: 24px;
+    font-size: clamp(1.125rem, 1.5vw, 1.3125rem);
+  }
+
+  .copy :global(.actions) {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 32px;
+  }
+
+  .copy :global(.button:not(.solid):not(:hover)) {
+    background: var(--white);
+  }
+
+  .photos {
+    position: relative;
+    width: 100%;
+    max-width: 540px;
+    aspect-ratio: 1;
+    margin-inline: auto;
+  }
+
+  .polaroid {
+    position: absolute;
+    width: 50%;
+    padding: 2.2% 2.2% 9%;
+    background: var(--white);
+    box-shadow: var(--shadow);
+  }
+
+  .polaroid img {
+    width: 100%;
+  }
+
+  .polaroid:nth-child(1) {
+    top: 5%;
+    left: 0;
+    transform: rotate(-5deg);
+  }
+
+  .polaroid:nth-child(2) {
+    top: 0;
+    right: 0;
+    transform: rotate(4deg);
+  }
+
+  .polaroid:nth-child(3) {
+    bottom: 0;
+    left: 25%;
+    transform: rotate(-2deg);
+  }
+
+  @media (max-width: 860px) {
+    .wrap {
+      grid-template-columns: 1fr;
+    }
+
+    .photos {
+      max-width: 380px;
+    }
+
+    .trace {
+      color: rgb(41 55 134 / 8%);
+    }
+  }
+</style>

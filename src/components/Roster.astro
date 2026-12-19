@@ -1,0 +1,255 @@
+---
+import type { ImageMetadata } from "astro";
+import { Image } from "astro:assets";
+
+export interface Person {
+  name: string;
+  photo: ImageMetadata;
+  /** Small lines under the name on the card. */
+  lines: string[];
+  /** Lines shown in the pop-up panel. */
+  details: string[];
+  linkedin?: string;
+}
+
+interface Props {
+  groups: { id: string; title: string; people: Person[] }[];
+}
+
+const groups = Astro.props.groups.filter((g) => g.people.length > 0);
+---
+
+<div class="wrap section">
+  <nav aria-label="Pledge classes">
+    {groups.map((g) => <a href={`#${g.id}`}>{g.title}</a>)}
+  </nav>
+  {
+    groups.map((g) => (
+      <section id={g.id} aria-labelledby={`${g.id}-title`}>
+        <h2 id={`${g.id}-title`}>{g.title}</h2>
+        <ul>
+          {g.people.map((p) => (
+            <li>
+              <button
+                type="button"
+                aria-haspopup="dialog"
+                data-details={JSON.stringify(p.details)}
+                data-linkedin={p.linkedin}
+              >
+                <Image src={p.photo} alt="" width={300} height={300} densities={[1, 2]} fit="cover" />
+                <span class="name">{p.name}</span>
+                {p.lines.map((line) => <span class="line">{line}</span>)}
+              </button>
+            </li>
+          ))}
+        </ul>
+      </section>
+    ))
+  }
+</div>
+
+<dialog aria-labelledby="person-name">
+  <div class="panel">
+    <button class="close" type="button" aria-label="Close">&times;</button>
+    <div class="photo"></div>
+    <div>
+      <h2 id="person-name"></h2>
+      <div class="details"></div>
+      <a class="button solid" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+    </div>
+  </div>
+</dialog>
+
+<script>
+  const dialog = document.querySelector("dialog")!;
+  const name = dialog.querySelector("h2")!;
+  const photo = dialog.querySelector(".photo")!;
+  const details = dialog.querySelector(".details")!;
+  const link = dialog.querySelector<HTMLAnchorElement>("a")!;
+
+  for (const card of document.querySelectorAll<HTMLButtonElement>("button[data-details]")) {
+    card.addEventListener("click", () => {
+      name.textContent = card.querySelector(".name")!.textContent;
+      photo.replaceChildren(card.querySelector("img")!.cloneNode());
+      details.replaceChildren(
+        ...(JSON.parse(card.dataset.details!) as string[]).map((text) => {
+          const p = document.createElement("p");
+          p.textContent = text;
+          return p;
+        }),
+      );
+      link.hidden = !card.dataset.linkedin;
+      link.href = card.dataset.linkedin ?? "";
+      dialog.showModal();
+    });
+  }
+
+  dialog.querySelector(".close")!.addEventListener("click", () => dialog.close());
+  // The panel fills the dialog, so a click on the dialog itself is the backdrop.
+  dialog.addEventListener("click", (event) => {
+    if (event.target === dialog) dialog.close();
+  });
+</script>
+
+<style>
+  nav {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+  }
+
+  nav a {
+    padding: 6px 18px;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    font-weight: 500;
+    text-decoration: none;
+  }
+
+  nav a:hover {
+    background: var(--tint);
+  }
+
+  section {
+    margin-top: clamp(56px, 7vw, 96px);
+  }
+
+  ul {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 28px 24px;
+    margin: 32px 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  li button {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    height: 100%;
+    padding: 10px 10px 18px;
+    border: 0;
+    background: var(--white);
+    box-shadow: var(--shadow);
+    color: var(--ink);
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+    transition: transform 0.2s ease-out, box-shadow 0.2s ease-out;
+  }
+
+  li button:hover,
+  li button:focus-visible {
+    transform: translateY(-6px) scale(1.03);
+    box-shadow: var(--shadow-lift);
+  }
+
+  li img {
+    width: 100%;
+    margin-bottom: 14px;
+  }
+
+  .name {
+    color: var(--navy);
+    font-family: var(--display);
+    font-size: 1.3125rem;
+    font-weight: 700;
+    line-height: 1.15;
+    overflow-wrap: anywhere;
+  }
+
+  .line {
+    margin-top: 4px;
+    color: var(--muted);
+    font-size: 0.875rem;
+    line-height: 1.35;
+  }
+
+  dialog {
+    width: min(560px, calc(100vw - 32px));
+    padding: 0;
+    border: 0;
+    background: var(--white);
+    box-shadow: var(--shadow-lift);
+    color: var(--ink);
+  }
+
+  dialog::backdrop {
+    background: rgb(28 36 80 / 55%);
+  }
+
+  dialog[open] {
+    animation: pop 0.2s ease-out;
+  }
+
+  .panel {
+    position: relative;
+    display: grid;
+    grid-template-columns: 220px 1fr;
+    align-items: center;
+    gap: 28px;
+    padding: 20px;
+  }
+
+  .panel h2 {
+    padding-right: 32px;
+    font-size: 1.875rem;
+  }
+
+  .photo :global(img) {
+    width: 100%;
+  }
+
+  .details {
+    margin: 12px 0 20px;
+  }
+
+  .close {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    width: 40px;
+    height: 40px;
+    border: 0;
+    background: none;
+    color: var(--navy);
+    font-size: 1.75rem;
+    line-height: 1;
+    cursor: pointer;
+  }
+
+  .button[hidden] {
+    display: none;
+  }
+
+  @keyframes pop {
+    from {
+      opacity: 0;
+      transform: scale(0.96);
+    }
+  }
+
+  @media (max-width: 1000px) {
+    ul {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 600px) {
+    ul {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px 12px;
+    }
+
+    .panel {
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+
+    .photo {
+      width: 180px;
+    }
+  }
+</style>

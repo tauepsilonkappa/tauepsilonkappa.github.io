@@ -1,0 +1,120 @@
+---
+import type { ImageMetadata } from "astro";
+import { Image } from "astro:assets";
+
+interface Props {
+  rows: { src: ImageMetadata; alt: string }[][];
+}
+
+const { rows } = Astro.props;
+---
+
+<section class="banner" aria-label="Photos of TEK members">
+  {
+    rows.map((row) => (
+      <div class="row">
+        {/* The second copy makes the loop seamless. */}
+        {[false, true].map((copy) => (
+          <ul aria-hidden={copy ? "true" : undefined}>
+            {row.map(({ src, alt }) => (
+              <li>
+                <Image src={src} alt={copy ? "" : alt} width={360} height={250} densities={[1, 2]} fit="cover" loading="eager" />
+              </li>
+            ))}
+          </ul>
+        ))}
+      </div>
+    ))
+  }
+  <div class="wrap">
+    <button type="button" aria-pressed="false">Pause photos</button>
+  </div>
+</section>
+
+<script>
+  for (const banner of document.querySelectorAll<HTMLElement>(".banner")) {
+    const button = banner.querySelector("button")!;
+    button.addEventListener("click", () => {
+      const paused = banner.classList.toggle("paused");
+      button.setAttribute("aria-pressed", String(paused));
+    });
+  }
+</script>
+
+<style>
+  .banner {
+    overflow: hidden;
+  }
+
+  .row {
+    display: flex;
+    width: max-content;
+    margin-bottom: 20px;
+    animation: slide 60s linear infinite;
+  }
+
+  .row:nth-child(even) {
+    animation-direction: reverse;
+  }
+
+  .row:hover,
+  .paused .row {
+    animation-play-state: paused;
+  }
+
+  ul {
+    display: flex;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  li {
+    padding-right: 20px;
+  }
+
+  img {
+    width: clamp(240px, 26vw, 360px);
+    max-width: none;
+    aspect-ratio: 36 / 25;
+    object-fit: cover;
+  }
+
+  .wrap {
+    text-align: right;
+  }
+
+  button {
+    padding: 6px 0;
+    border: 0;
+    background: none;
+    color: var(--muted);
+    font: inherit;
+    font-size: 0.9375rem;
+    text-decoration: underline;
+    cursor: pointer;
+  }
+
+  button[aria-pressed="true"] {
+    color: var(--navy);
+    font-weight: 600;
+  }
+
+  @keyframes slide {
+    to {
+      transform: translateX(-50%);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .row {
+      width: auto;
+      overflow-x: auto;
+    }
+
+    ul[aria-hidden],
+    button {
+      display: none;
+    }
+  }
+</style>

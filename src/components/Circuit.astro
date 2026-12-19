@@ -1,0 +1,28 @@
+---
+// Circuit traces, echoing the pattern inside the TEK logo.
+// Each trace starts at the left edge and ends in a node.
+const traces = [
+  { d: "M0 60H150L210 120H330", end: [340, 120] },
+  { d: "M0 100H120L190 170H250L290 210", end: [297, 217] },
+  { d: "M0 140H90L170 220H190", end: [200, 220] },
+  { d: "M0 250H130L200 320H380L420 360", end: [427, 367] },
+  { d: "M0 290H110L180 360H270", end: [280, 360] },
+  { d: "M0 330H80L150 400V450", end: [150, 460] },
+  { d: "M0 520H100L160 460H220", end: [230, 460] },
+  { d: "M0 560H130L190 500H340L370 530", end: [377, 537] },
+  { d: "M0 600H170L220 650H310", end: [320, 650] },
+  { d: "M0 640H140L200 700V740", end: [200, 750] },
+  { d: "M0 700H90L130 740", end: [137, 747] },
+];
+---
+
+<svg viewBox="0 0 450 800" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
+  {
+    traces.map(({ d, end: [cx, cy] }) => (
+      <>
+        <path d={d} />
+        <circle cx={cx} cy={cy} r="9" />
+      </>
+    ))
+  }
+</svg>

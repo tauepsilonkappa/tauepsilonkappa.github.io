@@ -1,7 +1,27 @@
 ---
+import groupHouse from "../assets/tekPics/group-house-w25.webp";
+import rushees from "../assets/tekPics/rushees-f24.webp";
+import initiation from "../assets/W26RushPics/Initiation.webp";
+import Hero from "../components/Hero.astro";
 import Layout from "../layouts/Layout.astro";
 ---
 
 <Layout title="Rush">
-  <h1>Rush</h1>
+  <Hero
+    title="Rush TEK"
+    photos={[
+      { src: rushees, alt: "Members and rushees outside on campus" },
+      { src: groupHouse, alt: "Members on a front porch" },
+      { src: initiation, alt: "New members in front of the painted rock" },
+    ]}
+  >
+    <p>
+      We welcome freshmen and sophomores from every major. Follow us on Instagram
+      for the next rush dates.
+    </p>
+    <div class="actions">
+      <a class="button solid" href="https://www.instagram.com/tekumich/">Follow @tekumich</a>
+      <a class="button" href="mailto:tauepsilonkappa@umich.edu">Ask a question</a>
+    </div>
+  </Hero>
 </Layout>

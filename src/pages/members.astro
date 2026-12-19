@@ -1,7 +1,53 @@
 ---
+import { getCollection } from "astro:content";
+import groupPic from "../assets/tekPics/GroupPic.webp";
+import retreat from "../assets/tekPics/retreat-w25.webp";
+import initiation from "../assets/W26RushPics/Initiation.webp";
+import Hero from "../components/Hero.astro";
+import Roster from "../components/Roster.astro";
 import Layout from "../layouts/Layout.astro";
+
+// Newest pledge class first. Add each new class to the front.
+const classes = ["theta", "eta", "zeta", "epsilon", "delta", "gamma", "beta"] as const;
+
+const members = (await getCollection("members")).sort((a, b) =>
+  a.data.name.localeCompare(b.data.name),
+);
+const missing = members.find((m) => !(classes as readonly string[]).includes(m.data.class));
+if (missing) throw new Error(`Add the ${missing.data.class} class to src/pages/members.astro`);
+
+const groups = classes.map((id) => {
+  const title = `${id[0].toUpperCase()}${id.slice(1)} Class`;
+  return {
+    id,
+    title,
+    people: members
+      .filter((m) => m.data.class === id)
+      .map(({ data }) => ({
+        name: data.name,
+        photo: data.photo,
+        lines: [data.major, data.year],
+        details: [data.major, data.year, title],
+        linkedin: data.linkedin,
+      })),
+  };
+});
 ---
 
-<Layout title="Members">
-  <h1>Members</h1>
+<Layout title="Members" description="Meet the active members of Tau Epsilon Kappa at the University of Michigan.">
+  <Hero
+    title="Our members"
+    photos={[
+      { src: retreat, alt: "Chapter retreat among the pines" },
+      { src: groupPic, alt: "The chapter in business attire" },
+      { src: initiation, alt: "New members in front of the painted rock" },
+    ]}
+  >
+    <p>
+      Meet the brilliant minds that make up Tau Epsilon Kappa. 
+      Our diverse community of technology enthusiasts, innovators, and future leaders 
+      are united by our shared values of excellence, integrity, and professional development.
+    </p>
+  </Hero>
+  <Roster groups={groups} />
 </Layout>
