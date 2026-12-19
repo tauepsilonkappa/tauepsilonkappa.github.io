@@ -13,8 +13,8 @@
     "preview": "astro preview"
   },
   "dependencies": {
-    "@fontsource-variable/hanken-grotesk": "^5.3.1",
-    "@fontsource/zilla-slab": "^5.3.1",
+    "@fontsource-variable/dm-sans": "^5.3.1",
+    "@fontsource-variable/unbounded": "^5.3.1",
     "astro": "^7.5.2"
   },
   "devDependencies": {

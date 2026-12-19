@@ -1,6 +1,5 @@
-@import "@fontsource-variable/hanken-grotesk";
-@import "@fontsource/zilla-slab/600.css";
-@import "@fontsource/zilla-slab/700.css";
+@import "@fontsource-variable/dm-sans";
+@import "@fontsource-variable/unbounded";
 
 :root {
   --white: #fff;
@@ -9,8 +8,8 @@
   --muted: #565d80;
   --tint: #f3f5fb;
   --line: #d9deef;
-  --display: "Zilla Slab", Georgia, serif;
-  --body: "Hanken Grotesk Variable", system-ui, sans-serif;
+  --display: "Unbounded Variable", system-ui, sans-serif;
+  --body: "DM Sans Variable", system-ui, sans-serif;
   --header: 76px;
   --gutter: clamp(20px, 5vw, 72px);
   --shadow: 0 2px 4px rgb(28 36 80 / 8%), 0 8px 20px rgb(28 36 80 / 10%);
@@ -44,12 +43,12 @@ h3 {
   color: var(--navy);
   font-family: var(--display);
   font-weight: 700;
-  line-height: 1.05;
+  line-height: 1.15;
   text-wrap: balance;
 }
 
 h2 {
-  font-size: clamp(2rem, 4vw, 3.25rem);
+  font-size: clamp(1.625rem, 3.2vw, 2.625rem);
 }
 
 p {
@@ -113,6 +112,18 @@ img {
 .skip:focus {
   left: 8px;
   top: 8px;
+}
+
+/* Added by src/scripts/reveal.ts */
+.reveal > * {
+  opacity: 0;
+  transform: translateY(24px);
+}
+
+.reveal > .shown {
+  opacity: 1;
+  transform: none;
+  transition: opacity 0.6s ease-out, transform 0.6s ease-out;
 }
 
 @media (prefers-reduced-motion: reduce) {

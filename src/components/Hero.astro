@@ -5,10 +5,12 @@ import Circuit from "./Circuit.astro";
 
 interface Props {
   title: string;
+  /** Small line above the title. */
+  intro?: string;
   photos: { src: ImageMetadata; alt: string }[];
 }
 
-const { title, photos } = Astro.props;
+const { title, intro, photos } = Astro.props;
 ---
 
 <section class="hero">
@@ -21,6 +23,7 @@ const { title, photos } = Astro.props;
   </div>
   <div class="wrap">
     <div class="copy">
+      {intro && <p class="intro">{intro}</p>}
       <h1>{title}</h1>
       <slot />
     </div>
@@ -113,13 +116,20 @@ const { title, photos } = Astro.props;
   }
 
   h1 {
-    font-size: clamp(3rem, 6.4vw, 5.75rem);
+    font-size: clamp(2.25rem, 4.7vw, 4.25rem);
   }
 
   .copy :global(p) {
     max-width: 34em;
     margin-top: 24px;
     font-size: clamp(1.125rem, 1.5vw, 1.3125rem);
+  }
+
+  .copy .intro {
+    margin: 0 0 8px;
+    color: var(--navy);
+    font-size: clamp(1.25rem, 2vw, 1.75rem);
+    font-weight: 500;
   }
 
   .copy :global(.actions) {

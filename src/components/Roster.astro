@@ -154,9 +154,9 @@ const groups = Astro.props.groups.filter((g) => g.people.length > 0);
   .name {
     color: var(--navy);
     font-family: var(--display);
-    font-size: 1.3125rem;
+    font-size: 1rem;
     font-weight: 700;
-    line-height: 1.15;
+    line-height: 1.25;
     overflow-wrap: anywhere;
   }
 
@@ -195,7 +195,7 @@ const groups = Astro.props.groups.filter((g) => g.people.length > 0);
 
   .panel h2 {
     padding-right: 32px;
-    font-size: 1.875rem;
+    font-size: 1.375rem;
   }
 
   .photo :global(img) {
@@ -241,6 +241,10 @@ const groups = Astro.props.groups.filter((g) => g.people.length > 0);
     ul {
       grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 16px 12px;
+    }
+
+    .name {
+      font-size: 0.875rem;
     }
 
     .panel {
