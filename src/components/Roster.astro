@@ -4,7 +4,8 @@ import { Image } from "astro:assets";
 
 export interface Person {
   name: string;
-  photo: ImageMetadata;
+  /** Without one, the card shows initials. */
+  photo?: ImageMetadata;
   /** Small lines under the name on the card. */
   lines: string[];
   /** Lines shown in the pop-up panel. */
@@ -15,6 +16,11 @@ export interface Person {
 interface Props {
   groups: { id: string; title: string; people: Person[] }[];
 }
+
+const initials = (name: string) => {
+  const words = name.split(" ");
+  return words[0][0] + words[words.length - 1][0];
+};
 
 const groups = Astro.props.groups.filter((g) => g.people.length > 0);
 ---
@@ -36,7 +42,11 @@ const groups = Astro.props.groups.filter((g) => g.people.length > 0);
                 data-details={JSON.stringify(p.details)}
                 data-linkedin={p.linkedin}
               >
-                <Image src={p.photo} alt="" width={300} height={300} densities={[1, 2]} fit="cover" />
+                {p.photo ? (
+                  <Image class="portrait" src={p.photo} alt="" width={300} height={300} densities={[1, 2]} fit="cover" />
+                ) : (
+                  <span class="portrait initials" aria-hidden="true">{initials(p.name)}</span>
+                )}
                 <span class="name">{p.name}</span>
                 {p.lines.map((line) => <span class="line">{line}</span>)}
               </button>
@@ -70,7 +80,7 @@ const groups = Astro.props.groups.filter((g) => g.people.length > 0);
   for (const card of document.querySelectorAll<HTMLButtonElement>("button[data-details]")) {
     card.addEventListener("click", () => {
       name.textContent = card.querySelector(".name")!.textContent;
-      photo.replaceChildren(card.querySelector("img")!.cloneNode());
+      photo.replaceChildren(card.querySelector(".portrait")!.cloneNode(true));
       details.replaceChildren(
         ...(JSON.parse(card.dataset.details!) as string[]).map((text) => {
           const p = document.createElement("p");
@@ -146,9 +156,20 @@ const groups = Astro.props.groups.filter((g) => g.people.length > 0);
     box-shadow: var(--shadow-lift);
   }
 
-  li img {
+  li .portrait {
     width: 100%;
     margin-bottom: 14px;
+  }
+
+  .initials {
+    display: grid;
+    place-items: center;
+    aspect-ratio: 1;
+    background: linear-gradient(200deg, var(--tint), rgb(41 55 134 / 22%));
+    color: var(--navy);
+    font-family: var(--display);
+    font-size: 2.5rem;
+    font-weight: 700;
   }
 
   .name {

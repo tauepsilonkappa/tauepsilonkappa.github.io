@@ -17,3 +17,6 @@ static/media/_sources/
 # Playwright MCP session output
 .playwright-mcp/
 __pycache__/
+
+# Camera originals, about 25 MB each
+*.ARW

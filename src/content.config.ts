@@ -8,10 +8,11 @@ const members = defineCollection({
     z.object({
       name: z.string().min(1),
       // Add each new pledge class here.
-      class: z.enum(["beta", "gamma", "delta", "epsilon", "zeta", "eta", "theta"]),
+      class: z.enum(["beta", "gamma", "delta", "epsilon", "zeta", "eta", "theta", "iota"]),
       major: z.string().min(1),
       year: z.enum(["Freshman", "Sophomore", "Junior", "Senior", "Grad Student"]),
-      photo: image(),
+      // Without a photo, the card shows initials.
+      photo: image().optional(),
       linkedin: z.url().optional(),
     }),
 });
