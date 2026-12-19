@@ -263,8 +263,8 @@
     "id": "jackson-kirkey",
     "name": "Jackson Kirkey",
     "class": "beta",
-    "role": "",
-    "company": "",
+    "role": "Software Engineer",
+    "company": "Rokt",
     "degree": "Computer Science '26",
     "photo": "../assets/people/JacksonKirkey.webp",
     "linkedin": "https://www.linkedin.com/in/jackson-kirkey/"
@@ -283,8 +283,8 @@
     "id": "lulu-zhang",
     "name": "Lulu Zhang",
     "class": "beta",
-    "role": "",
-    "company": "",
+    "role": "Demo Strategy",
+    "company": "Adobe",
     "degree": "Computer Science '26",
     "photo": "../assets/people/LuluZhang.webp",
     "linkedin": "https://www.linkedin.com/in/lulu-zhang-431b6722a/"
@@ -293,8 +293,8 @@
     "id": "isabel-dubov",
     "name": "Isabel Dubov",
     "class": "gamma",
-    "role": "",
-    "company": "",
+    "role": "Decision Analytics Associate",
+    "company": "ZS",
     "degree": "Statistics '26",
     "photo": "../assets/people/IzzyDubov.webp",
     "linkedin": "https://www.linkedin.com/in/isabel-dubov/"
@@ -303,8 +303,8 @@
     "id": "zach-freed",
     "name": "Zach Freed",
     "class": "gamma",
-    "role": "",
-    "company": "",
+    "role": "Product Development Associate",
+    "company": "Calamos Investments",
     "degree": "Computer Science, Economics '26",
     "photo": "../assets/people/ZachFreed.webp",
     "linkedin": "https://www.linkedin.com/in/zachary-freed/"
@@ -313,8 +313,8 @@
     "id": "emma-johnson",
     "name": "Emma Johnson",
     "class": "gamma",
-    "role": "",
-    "company": "",
+    "role": "Data Analyst",
+    "company": "DraftKings",
     "degree": "Information Analysis '26",
     "photo": "../assets/people/EmmaJohnson.webp",
     "linkedin": "https://www.linkedin.com/in/emma-johnson-47822a285?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=ios_app"
@@ -323,8 +323,8 @@
     "id": "jake-levin",
     "name": "Jake Levin",
     "class": "gamma",
-    "role": "",
-    "company": "",
+    "role": "Machine Learning Engineer",
+    "company": "Comcast",
     "degree": "Data Science '26",
     "photo": "../assets/people/JakeLevin.webp",
     "linkedin": "https://www.linkedin.com/in/jake-levin-450303294/"
@@ -333,8 +333,8 @@
     "id": "jade-meister",
     "name": "Jade Meister",
     "class": "gamma",
-    "role": "",
-    "company": "",
+    "role": "Analyst",
+    "company": "Goldman Sachs",
     "degree": "Computer Science '26",
     "photo": "../assets/people/JadeMeister.webp",
     "linkedin": "https://www.linkedin.com/in/jade-meister-6ab1a0274/"
@@ -343,8 +343,8 @@
     "id": "kathryn-nichols",
     "name": "Kathryn Nichols",
     "class": "gamma",
-    "role": "",
-    "company": "",
+    "role": "Aladdin Client Business Analyst",
+    "company": "BlackRock",
     "degree": "Computer Science '26",
     "photo": "../assets/people/KathrynNichols.webp",
     "linkedin": "https://www.linkedin.com/in/kathrynpnichols/"
@@ -418,5 +418,45 @@
     "degree": "Computer Science '26",
     "photo": "../assets/people/WinstonWu.webp",
     "linkedin": "https://www.linkedin.com/in/win-wu/"
+  },
+  {
+    "id": "jessica-azucena",
+    "name": "Jessica Azucena",
+    "class": "beta",
+    "role": "Financial Analyst",
+    "company": "Ford",
+    "degree": "Business Analytics '26",
+    "photo": "../assets/people/JessicaAzucena.webp",
+    "linkedin": "https://www.linkedin.com/in/jessicaazucenaumich/"
+  },
+  {
+    "id": "andrew-wang",
+    "name": "Andrew Wang",
+    "class": "delta",
+    "role": "Software Engineer",
+    "company": "Amazon",
+    "degree": "Computer Science '26",
+    "photo": "../assets/people/AndrewWang.webp",
+    "linkedin": "https://www.linkedin.com/in/theandrewwang/"
+  },
+  {
+    "id": "nano-nikuradze",
+    "name": "Nano Nikuradze",
+    "class": "eta",
+    "role": "",
+    "company": "",
+    "degree": "Computer Science '26",
+    "photo": "../assets/people/NanoNikuradze.webp",
+    "linkedin": "https://www.linkedin.com/in/nano-nikuradze-533b8131b/"
+  },
+  {
+    "id": "aiden-hegenauer",
+    "name": "Aiden Hegenauer",
+    "class": "zeta",
+    "role": "Data Analyst",
+    "company": "Capital One",
+    "degree": "Data Science & Statistics '26",
+    "photo": "../assets/people/AidenHegenauer.webp",
+    "linkedin": "https://www.linkedin.com/in/aiden-hegenauer-5bab632b6?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=ios_app"
   }
 ]

@@ -7,8 +7,26 @@ import Hero from "../components/Hero.astro";
 import Roster from "../components/Roster.astro";
 import Layout from "../layouts/Layout.astro";
 
-// Newest pledge class first. Add each new class to the front.
-const classes = ["theta", "eta", "zeta", "epsilon", "delta", "gamma", "beta"] as const;
+// Oldest pledge class first. Add each new class to the end.
+const classes = ["beta", "gamma", "delta", "epsilon", "zeta", "eta", "theta"] as const;
+
+// Member ids from src/data/members.json, in display order.
+// Board members appear here instead of under their pledge class.
+const board = [
+  ["alex-habarth", "Co-President"],
+  ["quincy-loegering", "Co-President"],
+  ["jase-smith", "VP Recruitment"],
+  ["lynn-van", "VP Internal"],
+  ["dev-pradhan", "VP Internal"],
+  ["lucas-crespo", "VP Professional Development"],
+  ["sean-kang", "VP Technical Development"],
+  ["brady-adams", "VP Operations & Outreach"],
+  ["yana-mehta", "VP Membership"],
+  ["ana-ryerson", "VP Membership"],
+  ["lucia-grasso", "VP Marketing"],
+  ["sahasra-potla", "VP Finance"],
+] as const;
+const boardIds = new Set<string>(board.map(([id]) => id));
 
 const members = (await getCollection("members")).sort((a, b) =>
   a.data.name.localeCompare(b.data.name),
@@ -16,22 +34,35 @@ const members = (await getCollection("members")).sort((a, b) =>
 const missing = members.find((m) => !(classes as readonly string[]).includes(m.data.class));
 if (missing) throw new Error(`Add the ${missing.data.class} class to src/pages/members.astro`);
 
-const groups = classes.map((id) => {
-  const title = `${id[0].toUpperCase()}${id.slice(1)} Class`;
+const classTitle = (id: string) => `${id[0].toUpperCase()}${id.slice(1)}`;
+
+const toPerson = ({ data }: (typeof members)[number], role?: string) => {
+  const lines = [...(role ? [role] : []), data.major, data.year];
   return {
-    id,
-    title,
-    people: members
-      .filter((m) => m.data.class === id)
-      .map(({ data }) => ({
-        name: data.name,
-        photo: data.photo,
-        lines: [data.major, data.year],
-        details: [data.major, data.year, title],
-        linkedin: data.linkedin,
-      })),
+    name: data.name,
+    photo: data.photo,
+    lines,
+    details: [...lines, classTitle(data.class)],
+    linkedin: data.linkedin,
   };
+};
+
+const eboard = board.map(([id, role]) => {
+  const member = members.find((m) => m.id === id);
+  if (!member) throw new Error(`E-Board member ${id} is not in src/data/members.json`);
+  return toPerson(member, role);
 });
+
+const groups = [
+  { id: "e-board", title: "E-Board", people: eboard },
+  ...classes.map((id) => ({
+    id,
+    title: classTitle(id),
+    people: members
+      .filter((m) => m.data.class === id && !boardIds.has(m.id))
+      .map((m) => toPerson(m)),
+  })),
+];
 ---
 
 <Layout title="Members" description="Meet the active members of Tau Epsilon Kappa at the University of Michigan.">

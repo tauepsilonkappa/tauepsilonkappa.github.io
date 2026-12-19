@@ -20,7 +20,7 @@ const groups = Astro.props.groups.filter((g) => g.people.length > 0);
 ---
 
 <div class="wrap section">
-  <nav aria-label="Pledge classes">
+  <nav aria-label="Jump to section">
     {groups.map((g) => <a href={`#${g.id}`}>{g.title}</a>)}
   </nav>
   {

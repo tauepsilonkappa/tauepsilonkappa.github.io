@@ -21,7 +21,7 @@ const alumni = defineCollection({
   schema: ({ image }) =>
     z.object({
       name: z.string().min(1),
-      class: z.enum(["founders", "founding", "alpha", "beta", "gamma", "delta"]),
+      class: z.enum(["founders", "founding", "alpha", "beta", "gamma", "delta", "zeta", "eta"]),
       role: z.string(),
       company: z.string(),
       degree: z.string(),

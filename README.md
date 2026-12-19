@@ -17,3 +17,5 @@ npm run build    # build into dist/
 To add a member, put their photo in `src/assets/people/` and add an entry to
 `src/data/members.json`. For a new pledge class, also add it to the lists in
 `src/content.config.ts` and `src/pages/members.astro`.
+
+To change the E-Board, edit the `board` list in `src/pages/members.astro`.

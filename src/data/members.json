@@ -1,14 +1,5 @@
 [
   {
-    "id": "aiden-hegenauer",
-    "name": "Aiden Hegenauer",
-    "class": "zeta",
-    "major": "Data Science & Statistics",
-    "year": "Senior",
-    "photo": "../assets/people/AidenHegenauer.webp",
-    "linkedin": "https://www.linkedin.com/in/aiden-hegenauer-5bab632b6?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=ios_app"
-  },
-  {
     "id": "megan-gottfried",
     "name": "Megan Gottfried",
     "class": "delta",
@@ -25,15 +16,6 @@
     "year": "Junior",
     "photo": "../assets/people/RiverMccorry.webp",
     "linkedin": "http://linkedin.com/in/rivermccorry"
-  },
-  {
-    "id": "nano-nikuradze",
-    "name": "Nano Nikuradze",
-    "class": "eta",
-    "major": "Computer Science",
-    "year": "Junior",
-    "photo": "../assets/people/NanoNikuradze.webp",
-    "linkedin": "https://www.linkedin.com/in/nano-nikuradze-533b8131b/"
   },
   {
     "id": "ashish-rajam",
@@ -90,15 +72,6 @@
     "linkedin": "https://www.linkedin.com/in/oliviabonn/"
   },
   {
-    "id": "jessica-azucena",
-    "name": "Jessica Azucena",
-    "class": "beta",
-    "major": "Business Analytics",
-    "year": "Grad Student",
-    "photo": "../assets/people/JessicaAzucena.webp",
-    "linkedin": "https://www.linkedin.com/in/jessicaazucenaumich/"
-  },
-  {
     "id": "bowie-cooper",
     "name": "Bowie Cooper",
     "class": "gamma",
@@ -106,15 +79,6 @@
     "year": "Senior",
     "photo": "../assets/people/bowiecooper.webp",
     "linkedin": "https://www.linkedin.com/in/bowie-cooper-b60328294/"
-  },
-  {
-    "id": "insu-jung",
-    "name": "Insu Jung",
-    "class": "gamma",
-    "major": "Computer Science & Physics",
-    "year": "Senior",
-    "photo": "../assets/people/InsuJung.webp",
-    "linkedin": "https://www.linkedin.com/in/insu-jung-84767229b/"
   },
   {
     "id": "molly-rich",
@@ -196,15 +160,6 @@
     "year": "Senior",
     "photo": "../assets/people/MargaretPeriard.webp",
     "linkedin": "https://www.linkedin.com/in/margaret-periard/"
-  },
-  {
-    "id": "andrew-wang",
-    "name": "Andrew Wang",
-    "class": "delta",
-    "major": "Computer Science",
-    "year": "Grad Student",
-    "photo": "../assets/people/AndrewWang.webp",
-    "linkedin": "https://www.linkedin.com/in/theandrewwang/"
   },
   {
     "id": "preston-woodworth",
