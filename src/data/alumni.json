@@ -1,0 +1,422 @@
+[
+  {
+    "id": "noah-ivers",
+    "name": "Noah Ivers",
+    "class": "founders",
+    "role": "Software Engineer",
+    "company": "Ford",
+    "degree": "BS Computer Science '24",
+    "photo": "../assets/people/NoahIvers.webp",
+    "linkedin": "https://www.linkedin.com/in/noah-ivers/"
+  },
+  {
+    "id": "trisha-kant",
+    "name": "Trisha Kant",
+    "class": "founders",
+    "role": "Healthcare Technology Consultant",
+    "company": "Impact Advisors",
+    "degree": "BS Cognitive Science '24",
+    "photo": "../assets/people/TrishaKant.webp",
+    "linkedin": "https://www.linkedin.com/in/trisha-kant/"
+  },
+  {
+    "id": "esha-kaul",
+    "name": "Esha Kaul",
+    "class": "founders",
+    "role": "Product Manager",
+    "company": "Capital One",
+    "degree": "BS Data Science '24",
+    "photo": "../assets/people/EshaKaul.webp",
+    "linkedin": "https://www.linkedin.com/in/esha-kaul/"
+  },
+  {
+    "id": "seb-roclore",
+    "name": "Seb Roclore",
+    "class": "founders",
+    "role": "Data Engineer",
+    "company": "AT&T",
+    "degree": "BS Computer Science '24",
+    "photo": "../assets/people/SebRoclore.webp",
+    "linkedin": "https://www.linkedin.com/in/sebastian-roclore/"
+  },
+  {
+    "id": "paul-smith",
+    "name": "Paul Smith",
+    "class": "founders",
+    "role": "Software Engineer",
+    "company": "Enova",
+    "degree": "BS Computer Science '24",
+    "photo": "../assets/people/PaulSmith.webp",
+    "linkedin": "https://www.linkedin.com/in/paulhsmith/"
+  },
+  {
+    "id": "lily-gong",
+    "name": "Lily Gong",
+    "class": "founding",
+    "role": "Software Engineer",
+    "company": "Bank of America",
+    "degree": "BS Computer Science '25",
+    "photo": "../assets/people/LilyGong.webp",
+    "linkedin": "https://www.linkedin.com/in/lily-gong/"
+  },
+  {
+    "id": "nolan-schmitt",
+    "name": "Nolan Schmitt",
+    "class": "founding",
+    "role": "Software Engineer",
+    "company": "ServiceNow",
+    "degree": "BS Computer Science '24",
+    "photo": "../assets/people/NolanSchmitt.webp",
+    "linkedin": "https://www.linkedin.com/in/nolan-schmitt-873bb722a/"
+  },
+  {
+    "id": "isha-shinde",
+    "name": "Isha Shinde",
+    "class": "founding",
+    "role": "Product Consultant",
+    "company": "Capgemini",
+    "degree": "BS Computer Science '24",
+    "photo": "../assets/people/IshaShinde.webp",
+    "linkedin": "https://www.linkedin.com/in/ishashinde/"
+  },
+  {
+    "id": "ethan-sterling",
+    "name": "Ethan Sterling",
+    "class": "founding",
+    "role": "Software Engineer",
+    "company": "JP Morgan Chase",
+    "degree": "BS Computer Science '24",
+    "photo": "../assets/people/EthanSterling.webp",
+    "linkedin": "https://www.linkedin.com/in/ethan-sterling/"
+  },
+  {
+    "id": "alexandra-tan",
+    "name": "Alexandra Tan",
+    "class": "founding",
+    "role": "Software Engineer",
+    "company": "Meta",
+    "degree": "BSE Computer Science '25",
+    "photo": "../assets/people/AlexTan.webp",
+    "linkedin": "https://www.linkedin.com/in/thealexandratan/"
+  },
+  {
+    "id": "anusha-tekmulla",
+    "name": "Anusha Tekmulla",
+    "class": "founding",
+    "role": "Software Engineer",
+    "company": "Meta",
+    "degree": "BS Computer Science & Cognitive Science '24",
+    "photo": "../assets/people/AnushaTekmulla.webp",
+    "linkedin": "https://www.linkedin.com/in/atekumulla/"
+  },
+  {
+    "id": "daphne-tsai",
+    "name": "Daphne Tsai",
+    "class": "founding",
+    "role": "UX Designer",
+    "company": "Google",
+    "degree": "BS Design '24",
+    "photo": "../assets/people/DaphneTsai.webp",
+    "linkedin": "https://www.linkedin.com/in/dvtsai/"
+  },
+  {
+    "id": "andy-zhang",
+    "name": "Andy Zhang",
+    "class": "founding",
+    "role": "Software Engineer",
+    "company": "BNY",
+    "degree": "BS Computer Science '24",
+    "photo": "../assets/people/AndyZhang.webp",
+    "linkedin": "https://www.linkedin.com/in/andrewlzhang/"
+  },
+  {
+    "id": "zainab-iftikhar",
+    "name": "Zainab Iftikhar",
+    "class": "founding",
+    "role": "Business Analyst",
+    "company": "ICF Consulting",
+    "degree": "BSI Information Analysis '25",
+    "photo": "../assets/people/ZainabIftikhar.webp",
+    "linkedin": "https://www.linkedin.com/in/zainab-iftikhar101/"
+  },
+  {
+    "id": "kateri-darr",
+    "name": "Kateri Darr",
+    "class": "alpha",
+    "role": "Software Engineer",
+    "company": "Stryker",
+    "degree": "BSE Computer Science '25",
+    "photo": "../assets/people/KateriDarr.webp",
+    "linkedin": "https://www.linkedin.com/in/kateri-darr/"
+  },
+  {
+    "id": "kyle-ritenour",
+    "name": "Kyle Ritenour",
+    "class": "alpha",
+    "role": "Cyber Analyst",
+    "company": "Deloitte",
+    "degree": "BSE Computer Science '25",
+    "photo": "../assets/people/KyleRitenour.webp",
+    "linkedin": "https://www.linkedin.com/in/kysrit/"
+  },
+  {
+    "id": "rav-patel",
+    "name": "Rav Patel",
+    "class": "alpha",
+    "role": "Real Estate Private Equity Analyst",
+    "company": "Ares Management",
+    "degree": "BBA '24",
+    "photo": "../assets/people/RavPatel.webp",
+    "linkedin": "https://www.linkedin.com/in/n01patel/"
+  },
+  {
+    "id": "alex-souza",
+    "name": "Alex Souza",
+    "class": "alpha",
+    "role": "Business Intelligence Specialist",
+    "company": "AlixPartners",
+    "degree": "BS Data Science '24",
+    "photo": "../assets/people/AlexSouza.webp",
+    "linkedin": "https://www.linkedin.com/in/alexsouzaphone/"
+  },
+  {
+    "id": "ally-vern",
+    "name": "Ally Vern",
+    "class": "alpha",
+    "role": "UX Designer",
+    "company": "Freelance",
+    "degree": "BS UX Design  '25",
+    "photo": "../assets/people/AllyVern.webp",
+    "linkedin": "https://www.linkedin.com/in/allyvern/"
+  },
+  {
+    "id": "pranav-kodakara",
+    "name": "Pranav Kodakara",
+    "class": "beta",
+    "role": "Software Engineer ",
+    "company": "Synchrony",
+    "degree": "BSE Computer Science '25",
+    "photo": "../assets/people/PranavKodakara.webp",
+    "linkedin": "https://www.linkedin.com/in/pkodakara/"
+  },
+  {
+    "id": "shivani-sundaresan",
+    "name": "Shivani Sundaresan",
+    "class": "beta",
+    "role": "Software Engineer ",
+    "company": "Microsoft",
+    "degree": "BS Computer Science & Cognitive Science '25",
+    "photo": "../assets/people/ShivaniSundaresan.webp",
+    "linkedin": "https://www.linkedin.com/in/shivanisundaresan/"
+  },
+  {
+    "id": "sanjana-kulkarni",
+    "name": "Sanjana Kulkarni",
+    "class": "delta",
+    "role": "",
+    "company": "Deloitte",
+    "degree": "Computer Science '26",
+    "photo": "../assets/people/SanjanaKulkarni.webp",
+    "linkedin": "https://www.linkedin.com/in/sanjana-kulkarni/"
+  },
+  {
+    "id": "andrew-kasper",
+    "name": "Andrew Kasper",
+    "class": "alpha",
+    "role": "Analyst",
+    "company": "Deloitte",
+    "degree": "Computer Science '26",
+    "photo": "../assets/people/AndrewKasper.webp",
+    "linkedin": "https://www.linkedin.com/in/andrew-kasper-95b68423b/"
+  },
+  {
+    "id": "joe-fiorenzo",
+    "name": "Joe Fiorenzo",
+    "class": "beta",
+    "role": "",
+    "company": "",
+    "degree": "Economics '26",
+    "photo": "../assets/people/JoeFiorenzo.webp",
+    "linkedin": "https://www.linkedin.com/in/joseph-fiorenzo-09b03629a/"
+  },
+  {
+    "id": "kenan-george-nwogu",
+    "name": "Kenan George-Nwogu",
+    "class": "beta",
+    "role": "",
+    "company": "",
+    "degree": "Computer Science '26",
+    "photo": "../assets/people/KenanGeorgeNwogu.webp",
+    "linkedin": "https://www.linkedin.com/in/kenan-george-nwogu-543210295/"
+  },
+  {
+    "id": "dhruv-kapur",
+    "name": "Dhruv Kapur",
+    "class": "beta",
+    "role": "",
+    "company": "",
+    "degree": "Computer Science '26",
+    "photo": "../assets/people/DhruvKapur.webp",
+    "linkedin": "https://www.linkedin.com/in/dhruvk19/"
+  },
+  {
+    "id": "jackson-kirkey",
+    "name": "Jackson Kirkey",
+    "class": "beta",
+    "role": "",
+    "company": "",
+    "degree": "Computer Science '26",
+    "photo": "../assets/people/JacksonKirkey.webp",
+    "linkedin": "https://www.linkedin.com/in/jackson-kirkey/"
+  },
+  {
+    "id": "kian-sandoval",
+    "name": "Kian Sandoval",
+    "class": "beta",
+    "role": "",
+    "company": "",
+    "degree": "Computer Science '26",
+    "photo": "../assets/people/KianSandoval.webp",
+    "linkedin": "https://www.linkedin.com/in/kian-sandoval-19942b26b/"
+  },
+  {
+    "id": "lulu-zhang",
+    "name": "Lulu Zhang",
+    "class": "beta",
+    "role": "",
+    "company": "",
+    "degree": "Computer Science '26",
+    "photo": "../assets/people/LuluZhang.webp",
+    "linkedin": "https://www.linkedin.com/in/lulu-zhang-431b6722a/"
+  },
+  {
+    "id": "isabel-dubov",
+    "name": "Isabel Dubov",
+    "class": "gamma",
+    "role": "",
+    "company": "",
+    "degree": "Statistics '26",
+    "photo": "../assets/people/IzzyDubov.webp",
+    "linkedin": "https://www.linkedin.com/in/isabel-dubov/"
+  },
+  {
+    "id": "zach-freed",
+    "name": "Zach Freed",
+    "class": "gamma",
+    "role": "",
+    "company": "",
+    "degree": "Computer Science, Economics '26",
+    "photo": "../assets/people/ZachFreed.webp",
+    "linkedin": "https://www.linkedin.com/in/zachary-freed/"
+  },
+  {
+    "id": "emma-johnson",
+    "name": "Emma Johnson",
+    "class": "gamma",
+    "role": "",
+    "company": "",
+    "degree": "Information Analysis '26",
+    "photo": "../assets/people/EmmaJohnson.webp",
+    "linkedin": "https://www.linkedin.com/in/emma-johnson-47822a285?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=ios_app"
+  },
+  {
+    "id": "jake-levin",
+    "name": "Jake Levin",
+    "class": "gamma",
+    "role": "",
+    "company": "",
+    "degree": "Data Science '26",
+    "photo": "../assets/people/JakeLevin.webp",
+    "linkedin": "https://www.linkedin.com/in/jake-levin-450303294/"
+  },
+  {
+    "id": "jade-meister",
+    "name": "Jade Meister",
+    "class": "gamma",
+    "role": "",
+    "company": "",
+    "degree": "Computer Science '26",
+    "photo": "../assets/people/JadeMeister.webp",
+    "linkedin": "https://www.linkedin.com/in/jade-meister-6ab1a0274/"
+  },
+  {
+    "id": "kathryn-nichols",
+    "name": "Kathryn Nichols",
+    "class": "gamma",
+    "role": "",
+    "company": "",
+    "degree": "Computer Science '26",
+    "photo": "../assets/people/KathrynNichols.webp",
+    "linkedin": "https://www.linkedin.com/in/kathrynpnichols/"
+  },
+  {
+    "id": "zannah-baker",
+    "name": "Zannah Baker",
+    "class": "delta",
+    "role": "",
+    "company": "",
+    "degree": "Information Analysis '26",
+    "photo": "../assets/people/ZannahBaker.webp",
+    "linkedin": "https://www.linkedin.com/in/zannah-baker/"
+  },
+  {
+    "id": "ethan-matsuda",
+    "name": "Ethan Matsuda",
+    "class": "delta",
+    "role": "Data Scientist",
+    "company": "Bloomberg",
+    "degree": "Data Science '26",
+    "photo": "../assets/people/EthanMatsuda.webp",
+    "linkedin": "https://www.linkedin.com/in/ethan-matsuda/"
+  },
+  {
+    "id": "yan-cheng-poon",
+    "name": "Yan Cheng Poon",
+    "class": "delta",
+    "role": "CPU Design Verification Engineer",
+    "company": "Apple",
+    "degree": "Computer Engineering '26",
+    "photo": "../assets/people/YCPoon.webp",
+    "linkedin": "https://www.linkedin.com/in/yan-cheng-poon/"
+  },
+  {
+    "id": "caitlin-roberts",
+    "name": "Caitlin Roberts",
+    "class": "delta",
+    "role": "Associate Consultant",
+    "company": "Siemens",
+    "degree": "Robotics '26",
+    "photo": "../assets/people/CaitlinRoberts.webp",
+    "linkedin": "https://www.linkedin.com/in/caitlinmroberts/"
+  },
+  {
+    "id": "lucas-rosenberg",
+    "name": "Lucas Rosenberg",
+    "class": "delta",
+    "role": "",
+    "company": "",
+    "degree": "Computer Science '26",
+    "photo": "../assets/people/LucasRosenberg.webp",
+    "linkedin": "https://www.linkedin.com/in/lucasrosenberg/"
+  },
+  {
+    "id": "sam-wit",
+    "name": "Sam Wit",
+    "class": "delta",
+    "role": "Systems Engineer",
+    "company": "Raytheon",
+    "degree": "Aerospace Engineering '26",
+    "photo": "../assets/people/SamWit.webp",
+    "linkedin": "https://www.linkedin.com/in/samuel-wit-9149532b3/"
+  },
+  {
+    "id": "winston-wu",
+    "name": "Winston Wu",
+    "class": "delta",
+    "role": "Investor",
+    "company": "Plug and Play",
+    "degree": "Computer Science '26",
+    "photo": "../assets/people/WinstonWu.webp",
+    "linkedin": "https://www.linkedin.com/in/win-wu/"
+  }
+]

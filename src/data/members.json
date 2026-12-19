@@ -1,0 +1,847 @@
+[
+  {
+    "id": "aiden-hegenauer",
+    "name": "Aiden Hegenauer",
+    "class": "zeta",
+    "major": "Data Science & Statistics",
+    "year": "Senior",
+    "photo": "../assets/people/AidenHegenauer.webp",
+    "linkedin": "https://www.linkedin.com/in/aiden-hegenauer-5bab632b6?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=ios_app"
+  },
+  {
+    "id": "megan-gottfried",
+    "name": "Megan Gottfried",
+    "class": "delta",
+    "major": "Industrial & Operations Engineering",
+    "year": "Senior",
+    "photo": "../assets/people/MeganGottfried.webp",
+    "linkedin": "https://www.linkedin.com/in/megan-gottfried/"
+  },
+  {
+    "id": "river-mccorry",
+    "name": "River McCorry",
+    "class": "zeta",
+    "major": "Mechanical Engineering",
+    "year": "Junior",
+    "photo": "../assets/people/RiverMccorry.webp",
+    "linkedin": "http://linkedin.com/in/rivermccorry"
+  },
+  {
+    "id": "nano-nikuradze",
+    "name": "Nano Nikuradze",
+    "class": "eta",
+    "major": "Computer Science",
+    "year": "Junior",
+    "photo": "../assets/people/NanoNikuradze.webp",
+    "linkedin": "https://www.linkedin.com/in/nano-nikuradze-533b8131b/"
+  },
+  {
+    "id": "ashish-rajam",
+    "name": "Ashish Rajam",
+    "class": "zeta",
+    "major": "Mechanical Engineering",
+    "year": "Sophomore",
+    "photo": "../assets/people/AshishRajam.webp",
+    "linkedin": "https://www.linkedin.com/in/ashish-rajam-1988a8329?trk=contact-info"
+  },
+  {
+    "id": "eesha-atluri",
+    "name": "Eesha Atluri",
+    "class": "zeta",
+    "major": "Computer Science",
+    "year": "Junior",
+    "photo": "../assets/people/EeshaAtluri.webp",
+    "linkedin": "https://www.linkedin.com/in/eeshaatluri"
+  },
+  {
+    "id": "stella-johnson",
+    "name": "Stella Johnson",
+    "class": "epsilon",
+    "major": "Information Analysis",
+    "year": "Senior",
+    "photo": "../assets/people/StellaJohnson.webp",
+    "linkedin": "https://www.linkedin.com/in/stella-johnson-ba4649212/"
+  },
+  {
+    "id": "nika-tananko",
+    "name": "Nika Tananko",
+    "class": "eta",
+    "major": "Data Science & Astrophysics",
+    "year": "Sophomore",
+    "photo": "../assets/people/NikaTananko.webp",
+    "linkedin": "https://www.linkedin.com/in/veronica-tananko-930769297/"
+  },
+  {
+    "id": "daniel-wang",
+    "name": "Daniel Wang",
+    "class": "zeta",
+    "major": "Computer Science",
+    "year": "Junior",
+    "photo": "../assets/people/DanielWang.webp",
+    "linkedin": "https://www.linkedin.com/in/danielwanng/"
+  },
+  {
+    "id": "olivia-bonnewit",
+    "name": "Olivia Bonnewit",
+    "class": "zeta",
+    "major": "Industrial & Operations Engineering",
+    "year": "Junior",
+    "photo": "../assets/people/OliviaBonnewit.webp",
+    "linkedin": "https://www.linkedin.com/in/oliviabonn/"
+  },
+  {
+    "id": "jessica-azucena",
+    "name": "Jessica Azucena",
+    "class": "beta",
+    "major": "Business Analytics",
+    "year": "Grad Student",
+    "photo": "../assets/people/JessicaAzucena.webp",
+    "linkedin": "https://www.linkedin.com/in/jessicaazucenaumich/"
+  },
+  {
+    "id": "bowie-cooper",
+    "name": "Bowie Cooper",
+    "class": "gamma",
+    "major": "Computer Science",
+    "year": "Senior",
+    "photo": "../assets/people/bowiecooper.webp",
+    "linkedin": "https://www.linkedin.com/in/bowie-cooper-b60328294/"
+  },
+  {
+    "id": "insu-jung",
+    "name": "Insu Jung",
+    "class": "gamma",
+    "major": "Computer Science & Physics",
+    "year": "Senior",
+    "photo": "../assets/people/InsuJung.webp",
+    "linkedin": "https://www.linkedin.com/in/insu-jung-84767229b/"
+  },
+  {
+    "id": "molly-rich",
+    "name": "Molly Rich",
+    "class": "gamma",
+    "major": "Computer Science",
+    "year": "Senior",
+    "photo": "../assets/people/MollyRich.webp",
+    "linkedin": "https://www.linkedin.com/in/molly-rich-8ab403294?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=ios_app"
+  },
+  {
+    "id": "tim-smith",
+    "name": "Tim Smith",
+    "class": "gamma",
+    "major": "Computer Science",
+    "year": "Senior",
+    "photo": "../assets/people/TimSmith.webp",
+    "linkedin": "https://www.linkedin.com/in/timothy-smith-7366b3241/"
+  },
+  {
+    "id": "anuj-arora",
+    "name": "Anuj Arora",
+    "class": "delta",
+    "major": "Robotics",
+    "year": "Senior",
+    "photo": "../assets/people/AnujArora.webp",
+    "linkedin": "https://www.linkedin.com/in/anuj-arora-26899222a/"
+  },
+  {
+    "id": "liad-gross",
+    "name": "Liad Gross",
+    "class": "delta",
+    "major": "Computer Science",
+    "year": "Senior",
+    "photo": "../assets/people/LiadGross.webp",
+    "linkedin": "https://www.linkedin.com/in/liad-gross-6315542b5/"
+  },
+  {
+    "id": "arnav-kadam",
+    "name": "Arnav Kadam",
+    "class": "delta",
+    "major": "Computer Science",
+    "year": "Senior",
+    "photo": "../assets/people/ArnavKadam.webp",
+    "linkedin": "https://www.linkedin.com/in/arnav-kadam-45679b24b/"
+  },
+  {
+    "id": "katie-lee",
+    "name": "Katie Lee",
+    "class": "delta",
+    "major": "Computer Science",
+    "year": "Senior",
+    "photo": "../assets/people/KatieLee.webp",
+    "linkedin": "https://www.linkedin.com/in/ktjlee/"
+  },
+  {
+    "id": "suprita-nagali",
+    "name": "Suprita Nagali",
+    "class": "delta",
+    "major": "Data Science & Economics",
+    "year": "Senior",
+    "photo": "../assets/people/SupritaNagali.webp",
+    "linkedin": "https://www.linkedin.com/in/suprita-nagali/"
+  },
+  {
+    "id": "sahithi-nalamothu",
+    "name": "Sahithi Nalamothu",
+    "class": "delta",
+    "major": "Computer Science & Economics",
+    "year": "Senior",
+    "photo": "../assets/people/SahithiNalamothu.webp",
+    "linkedin": "https://www.linkedin.com/in/sahithi-nalamothu-45568922b/"
+  },
+  {
+    "id": "margaret-periard",
+    "name": "Margaret Periard",
+    "class": "delta",
+    "major": "Industrial & Operations Engineering",
+    "year": "Senior",
+    "photo": "../assets/people/MargaretPeriard.webp",
+    "linkedin": "https://www.linkedin.com/in/margaret-periard/"
+  },
+  {
+    "id": "andrew-wang",
+    "name": "Andrew Wang",
+    "class": "delta",
+    "major": "Computer Science",
+    "year": "Grad Student",
+    "photo": "../assets/people/AndrewWang.webp",
+    "linkedin": "https://www.linkedin.com/in/theandrewwang/"
+  },
+  {
+    "id": "preston-woodworth",
+    "name": "Preston Woodworth",
+    "class": "delta",
+    "major": "Industrial & Operations Engineering",
+    "year": "Senior",
+    "photo": "../assets/people/PrestonWoodworth.webp",
+    "linkedin": "https://www.linkedin.com/in/preston-woodworth-7371162b3/"
+  },
+  {
+    "id": "casey-zhang",
+    "name": "Casey Zhang",
+    "class": "delta",
+    "major": "Data Science, Art & Design",
+    "year": "Senior",
+    "photo": "../assets/people/CaseyZhang.webp",
+    "linkedin": "https://www.linkedin.com/in/casey-zhang-5861182b3/"
+  },
+  {
+    "id": "Manu-Anand",
+    "name": "Manu Anand",
+    "class": "epsilon",
+    "major": "Computer Science",
+    "year": "Senior",
+    "photo": "../assets/people/ManushriAnand.webp",
+    "linkedin": "https://www.linkedin.com/in/manushrianand/"
+  },
+  {
+    "id": "drew-dame",
+    "name": "Drew Dame",
+    "class": "epsilon",
+    "major": "Computer Science",
+    "year": "Senior",
+    "photo": "../assets/people/DrewDame.webp",
+    "linkedin": "https://www.linkedin.com/in/drew-dame/"
+  },
+  {
+    "id": "nandini-desaraju",
+    "name": "Nandini Desaraju",
+    "class": "epsilon",
+    "major": "Information Analysis",
+    "year": "Senior",
+    "photo": "../assets/people/NandiniDesaraju.webp",
+    "linkedin": "https://www.linkedin.com/in/nandinidesaraju/"
+  },
+  {
+    "id": "alexandra-doytcheva",
+    "name": "Alexandra Doytcheva",
+    "class": "epsilon",
+    "major": "Space Sciences & Engineering",
+    "year": "Senior",
+    "photo": "../assets/people/AlexDoytcheva.webp",
+    "linkedin": "https://www.linkedin.com/in/alexandra-doytcheva-b691a1237/"
+  },
+  {
+    "id": "michael-feneberg",
+    "name": "Michael Feneberg",
+    "class": "epsilon",
+    "major": "Computer Science",
+    "year": "Senior",
+    "photo": "../assets/people/MichaelFeneberg.webp",
+    "linkedin": "https://www.linkedin.com/in/mfeneberg/"
+  },
+  {
+    "id": "pranav-goyal",
+    "name": "Pranav Goyal",
+    "class": "epsilon",
+    "major": "Computer Engineering",
+    "year": "Senior",
+    "photo": "../assets/people/PranavGoyal.webp",
+    "linkedin": "https://www.linkedin.com/in/pranav-goy4l/"
+  },
+  {
+    "id": "ellie-grehan",
+    "name": "Ellie Grehan",
+    "class": "epsilon",
+    "major": "Biomedical Engineering",
+    "year": "Senior",
+    "photo": "../assets/people/EllieGrehan.webp",
+    "linkedin": "https://www.linkedin.com/in/ellie-grehan/"
+  },
+  {
+    "id": "ahmed-hadi",
+    "name": "Ahmed Hadi",
+    "class": "epsilon",
+    "major": "Industrial & Operations Engineering",
+    "year": "Senior",
+    "photo": "../assets/people/AhmedHadi.webp",
+    "linkedin": "https://www.linkedin.com/in/ahmed-hadi1/"
+  },
+  {
+    "id": "justin-hirsch",
+    "name": "Justin Hirsch",
+    "class": "epsilon",
+    "major": "Computer Science",
+    "year": "Senior",
+    "photo": "../assets/people/JustinHirsch.webp",
+    "linkedin": "https://www.linkedin.com/in/justinhirsch425/"
+  },
+  {
+    "id": "gracie-hou",
+    "name": "Gracie Hou",
+    "class": "epsilon",
+    "major": "Computer Science",
+    "year": "Senior",
+    "photo": "../assets/people/GracieHou.webp",
+    "linkedin": "https://www.linkedin.com/in/gracie-hou/"
+  },
+  {
+    "id": "sam-koda",
+    "name": "Sam Koda",
+    "class": "epsilon",
+    "major": "Information Analysis",
+    "year": "Senior",
+    "photo": "../assets/people/SamKoda.webp",
+    "linkedin": "https://www.linkedin.com/in/samkoda/"
+  },
+  {
+    "id": "nathan-lesny",
+    "name": "Nathan Lesny",
+    "class": "epsilon",
+    "major": "Computer Science, Mathematics",
+    "year": "Senior",
+    "photo": "../assets/people/NathanLesny.webp",
+    "linkedin": "https://www.linkedin.com/in/nathan-lesny/"
+  },
+  {
+    "id": "ana-ryerson",
+    "name": "Ana Ryerson",
+    "class": "epsilon",
+    "major": "Computer Science",
+    "year": "Senior",
+    "photo": "../assets/people/AnaRyerson.webp",
+    "linkedin": "https://www.linkedin.com/in/anaryerson/"
+  },
+  {
+    "id": "aditi-vishnubhatla",
+    "name": "Aditi Vishnubhatla",
+    "class": "epsilon",
+    "major": "Computer Science",
+    "year": "Senior",
+    "photo": "../assets/people/AditiVishnubhatla.webp",
+    "linkedin": "https://www.linkedin.com/in/aditi-vishnubhatla/"
+  },
+  {
+    "id": "allison-yang",
+    "name": "Allison Yang",
+    "class": "epsilon",
+    "major": "Computer Science",
+    "year": "Senior",
+    "photo": "../assets/people/AllisonYang.webp",
+    "linkedin": "https://www.linkedin.com/in/allison-yang10/"
+  },
+  {
+    "id": "nathan-bishop",
+    "name": "Nathan Bishop",
+    "class": "zeta",
+    "major": "Computer Science",
+    "year": "Senior",
+    "photo": "../assets/people/NathanBishop.webp",
+    "linkedin": "https://www.linkedin.com/in/nbish/"
+  },
+  {
+    "id": "lucas-crespo",
+    "name": "Lucas Crespo",
+    "class": "zeta",
+    "major": "Mechanical Engineering",
+    "year": "Senior",
+    "photo": "../assets/people/LucasCrespo.webp",
+    "linkedin": "https://www.linkedin.com/in/crespito/"
+  },
+  {
+    "id": "sanjana-datla",
+    "name": "Sanjana Datla",
+    "class": "zeta",
+    "major": "Computer Science",
+    "year": "Junior",
+    "photo": "../assets/people/SanjanaDatla.webp",
+    "linkedin": "https://www.linkedin.com/in/sanjanadat/"
+  },
+  {
+    "id": "vaelone-elankumaran",
+    "name": "Vaelone Elankumaran",
+    "class": "zeta",
+    "major": "Computer Science",
+    "year": "Senior",
+    "photo": "../assets/people/VaeloneElankumaran.webp",
+    "linkedin": "https://www.linkedin.com/in/vaelonee/"
+  },
+  {
+    "id": "aria-fifer",
+    "name": "Aria Fifer",
+    "class": "zeta",
+    "major": "Computer Science",
+    "year": "Senior",
+    "photo": "../assets/people/AriaFifer.webp",
+    "linkedin": "https://www.linkedin.com/in/aria-fifer-401629218/"
+  },
+  {
+    "id": "nina-gernhardt",
+    "name": "Nina Gernhardt",
+    "class": "zeta",
+    "major": "Computer Science",
+    "year": "Senior",
+    "photo": "../assets/people/NinaG.webp",
+    "linkedin": "https://www.linkedin.com/in/nina-gernhardt-0252292b4/"
+  },
+  {
+    "id": "sana-gupta",
+    "name": "Sana Gupta",
+    "class": "zeta",
+    "major": "Computer Science & Economics",
+    "year": "Junior",
+    "photo": "../assets/people/SanaGupta.webp",
+    "linkedin": "https://www.linkedin.com/in/nina-gernhardt-0252292b4/"
+  },
+  {
+    "id": "lukas-mateju",
+    "name": "Lukas Mateju",
+    "class": "zeta",
+    "major": "Industrial & Operations Engineering",
+    "year": "Senior",
+    "photo": "../assets/people/LukasMateju.webp",
+    "linkedin": "http://linkedin.com/in/lukas-mateju/"
+  },
+  {
+    "id": "yana-mehta",
+    "name": "Yana Mehta",
+    "class": "zeta",
+    "major": "Data Science",
+    "year": "Senior",
+    "photo": "../assets/people/YanaMehta.webp",
+    "linkedin": "https://www.linkedin.com/in/yanamehta/"
+  },
+  {
+    "id": "david-sanico",
+    "name": "David Sanico",
+    "class": "zeta",
+    "major": "Electrical Engineering",
+    "year": "Senior",
+    "photo": "../assets/people/DavidSanico.webp",
+    "linkedin": "http://www.linkedin.com/in/david-sanico"
+  },
+  {
+    "id": "pablo-segovia",
+    "name": "Pablo Segovia",
+    "class": "zeta",
+    "major": "Computer Science",
+    "year": "Senior",
+    "photo": "../assets/people/PabloSegovia.webp",
+    "linkedin": "https://www.linkedin.com/in/pablo-segovia-aa0a54262/"
+  },
+  {
+    "id": "nandita-shenoy",
+    "name": "Nandita Shenoy",
+    "class": "zeta",
+    "major": "Computer Science",
+    "year": "Senior",
+    "photo": "../assets/people/NanditaShenoy.webp",
+    "linkedin": "https://www.linkedin.com/in/nandita-shenoy/"
+  },
+  {
+    "id": "benjamin-stevenson",
+    "name": "Benjamin Stevenson",
+    "class": "zeta",
+    "major": "Computer Science",
+    "year": "Senior",
+    "photo": "../assets/people/BenStevenson.webp",
+    "linkedin": "https://www.linkedin.com/in/benstev/"
+  },
+  {
+    "id": "avram-joshua-tarun",
+    "name": "Avram Joshua Tarun",
+    "class": "zeta",
+    "major": "Physics",
+    "year": "Junior",
+    "photo": "../assets/people/AJTarun.webp",
+    "linkedin": "https://www.linkedin.com/in/avram-joshua-tarun-697582327?trk=contact-info"
+  },
+  {
+    "id": "alisha-vasan",
+    "name": "Alisha Vasan",
+    "class": "zeta",
+    "major": "Physics & Astronomy",
+    "year": "Junior",
+    "photo": "../assets/people/AlishaVasan.webp",
+    "linkedin": "https://www.linkedin.com/in/alishavasan/"
+  },
+  {
+    "id": "anjali-brahmasandra",
+    "name": "Anjali Brahmasandra",
+    "class": "eta",
+    "major": "Computer Science",
+    "year": "Sophomore",
+    "photo": "../assets/people/AnjaiBrahmasandra.webp",
+    "linkedin": "https://www.linkedin.com/in/anjalibrahmasandra/"
+  },
+  {
+    "id": "rhea-chokhalingam",
+    "name": "Rhea Chokhalingam",
+    "class": "eta",
+    "major": "Computer Science",
+    "year": "Sophomore",
+    "photo": "../assets/people/RheaChokhalingam.webp",
+    "linkedin": "https://www.linkedin.com/in/rhea-chokhalingam-652950273/"
+  },
+  {
+    "id": "tai-demoradevore",
+    "name": "Tai Demura-Devore",
+    "class": "eta",
+    "major": "Data Science",
+    "year": "Junior",
+    "photo": "../assets/people/TaiDemuraDevore.webp",
+    "linkedin": "https://www.linkedin.com/in/taidemuradevore/"
+  },
+  {
+    "id": "alex-dumitrascu",
+    "name": "Alex Dumitrascu",
+    "class": "eta",
+    "major": "Computer Science",
+    "year": "Junior",
+    "photo": "../assets/people/AlexDumistrascu.webp",
+    "linkedin": "https://www.linkedin.com/in/alexdumitrascu/"
+  },
+  {
+    "id": "madeline-ellies",
+    "name": "Madeline Ellies",
+    "class": "eta",
+    "major": "Industrial & Operations Engineering",
+    "year": "Junior",
+    "photo": "../assets/people/MadelineEllies.webp",
+    "linkedin": "https://www.linkedin.com/in/madeline-ellies/"
+  },
+  {
+    "id": "maddie-gold",
+    "name": "Maddie Gold",
+    "class": "eta",
+    "major": "Mathematics",
+    "year": "Sophomore",
+    "photo": "../assets/people/MaddieGold.webp",
+    "linkedin": "https://www.linkedin.com/in/madeline-gold-853557357/"
+  },
+  {
+    "id": "steven-li",
+    "name": "Steven Li",
+    "class": "eta",
+    "major": "Data Science & Mathematics",
+    "year": "Junior",
+    "photo": "../assets/people/StevenLi.webp",
+    "linkedin": "https://www.linkedin.com/in/steven-liwen-li/"
+  },
+  {
+    "id": "quincy-loegering",
+    "name": "Quincy Loegering",
+    "class": "eta",
+    "major": "Computer Science",
+    "year": "Sophomore",
+    "photo": "../assets/people/QuincyLoegering.webp",
+    "linkedin": "https://www.linkedin.com/in/quincy-loegering-944617324/"
+  },
+  {
+    "id": "laya-mantha",
+    "name": "Laya Mantha",
+    "class": "eta",
+    "major": "Computer Science",
+    "year": "Sophomore",
+    "photo": "../assets/people/LayaMantha.webp",
+    "linkedin": "https://www.linkedin.com/in/laya-mantha/"
+  },
+  {
+    "id": "rianna-nikhade",
+    "name": "Rianna Nikhade",
+    "class": "eta",
+    "major": "Computer Science",
+    "year": "Sophomore",
+    "photo": "../assets/people/RiannaNikhade.webp",
+    "linkedin": "https://www.linkedin.com/in/riannan2/"
+  },
+  {
+    "id": "dev-pradhan",
+    "name": "Dev Pradhan",
+    "class": "eta",
+    "major": "Industrial & Operations Engineering",
+    "year": "Sophomore",
+    "photo": "../assets/people/DevPradhan.webp",
+    "linkedin": "https://www.linkedin.com/in/devan-pradhan/"
+  },
+  {
+    "id": "sungat-shienh",
+    "name": "Sungat Shienh",
+    "class": "eta",
+    "major": "Computer Science",
+    "year": "Junior",
+    "photo": "../assets/people/SungatShienh.webp",
+    "linkedin": "https://www.linkedin.com/in/sungat/"
+  },
+  {
+    "id": "evan-short",
+    "name": "Evan Short",
+    "class": "eta",
+    "major": "Robotics",
+    "year": "Sophomore",
+    "photo": "../assets/people/EvanShort.webp",
+    "linkedin": "https://www.linkedin.com/in/evan-short-b9439a386/"
+  },
+  {
+    "id": "aaron-sun",
+    "name": "Aaron Sun",
+    "class": "eta",
+    "major": "Computer Science",
+    "year": "Sophomore",
+    "photo": "../assets/people/AaronSun.webp",
+    "linkedin": "https://www.linkedin.com/in/aasunn/"
+  },
+  {
+    "id": "ayaan-vaswani",
+    "name": "Ayaan Vaswani",
+    "class": "eta",
+    "major": "Computer Science",
+    "year": "Sophomore",
+    "photo": "../assets/people/AyaanVaswani.webp",
+    "linkedin": "https://www.linkedin.com/in/ayaanvaswani/"
+  },
+  {
+    "id": "josh-young",
+    "name": "Josh Young",
+    "class": "eta",
+    "major": "Computer Science",
+    "year": "Junior",
+    "photo": "../assets/people/JoshYoung.webp",
+    "linkedin": "https://www.linkedin.com/in/joshyoung01/"
+  },
+  {
+    "id": "aiden-kim",
+    "name": "Aiden Kim",
+    "class": "theta",
+    "major": "Engineering",
+    "year": "Sophomore",
+    "photo": "../assets/people/AidenKim.webp",
+    "linkedin": "https://www.linkedin.com/in/aiden-junghoon-kim/"
+  },
+  {
+    "id": "akshaya-rachamadugu",
+    "name": "Akshaya Rachamadugu",
+    "class": "theta",
+    "major": "Computer Science",
+    "year": "Sophomore",
+    "photo": "../assets/people/AkshayaRachamadugu.webp",
+    "linkedin": "https://www.linkedin.com/in/akshaya-rachamadugu/"
+  },
+  {
+    "id": "alex-habarth",
+    "name": "Alex Habarth",
+    "class": "theta",
+    "major": "Aerospace Engineering",
+    "year": "Sophomore",
+    "photo": "../assets/people/AlexHabarth.webp",
+    "linkedin": "https://www.linkedin.com/in/alex-habarth/"
+  },
+  {
+    "id": "avary-sheldon",
+    "name": "Avary Sheldon",
+    "class": "theta",
+    "major": "Information Analysis",
+    "year": "Sophomore",
+    "photo": "../assets/people/AvarySheldon.webp",
+    "linkedin": "https://www.linkedin.com/in/avary-sheldon-2341503b0/"
+  },
+  {
+    "id": "brady-adams",
+    "name": "Brady Adams",
+    "class": "theta",
+    "major": "Computer Engineering",
+    "year": "Sophomore",
+    "photo": "../assets/people/BradyAdams.webp",
+    "linkedin": "https://www.linkedin.com/in/brady-adams-umich/"
+  },
+  {
+    "id": "brianna-everson",
+    "name": "Brianna Everson",
+    "class": "theta",
+    "major": "Mechanical Engineering",
+    "year": "Junior",
+    "photo": "../assets/people/BriannaEverson.webp",
+    "linkedin": "https://www.linkedin.com/in/briannaeverson/"
+  },
+  {
+    "id": "connor-welch",
+    "name": "Connor Welch",
+    "class": "theta",
+    "major": "Industrial & Operations Engineering",
+    "year": "Sophomore",
+    "photo": "../assets/people/ConnorWelch.webp",
+    "linkedin": "https://www.linkedin.com/in/connorwelch11/"
+  },
+  {
+    "id": "derek-wurzer",
+    "name": "Derek Wurzer",
+    "class": "theta",
+    "major": "Computer Science",
+    "year": "Sophomore",
+    "photo": "../assets/people/DerekWurzer.webp",
+    "linkedin": "https://www.linkedin.com/in/derekwurzer/"
+  },
+  {
+    "id": "ellie-gruber",
+    "name": "Ellie Gruber",
+    "class": "theta",
+    "major": "Industrial & Operations Engineering",
+    "year": "Junior",
+    "photo": "../assets/people/EllieGruber.webp",
+    "linkedin": "https://www.linkedin.com/in/ellianna-gruber/"
+  },
+  {
+    "id": "garrett-cheng",
+    "name": "Garrett Cheng",
+    "class": "theta",
+    "major": "Mechanical Engineering",
+    "year": "Junior",
+    "photo": "../assets/people/GarrettCheng.webp",
+    "linkedin": "https://www.linkedin.com/in/garrett-cheng/"
+  },
+  {
+    "id": "gloria-chang",
+    "name": "Gloria Chang",
+    "class": "theta",
+    "major": "Computer Science",
+    "year": "Sophomore",
+    "photo": "../assets/people/GloriaChang.webp",
+    "linkedin": "https://www.linkedin.com/in/-gloriachang/"
+  },
+  {
+    "id": "grant-patterson",
+    "name": "Grant Patterson",
+    "class": "theta",
+    "major": "Computer Science",
+    "year": "Junior",
+    "photo": "../assets/people/GrantPatterson.webp",
+    "linkedin": "https://www.linkedin.com/in/pattersongrant/"
+  },
+  {
+    "id": "jase-smith",
+    "name": "Jase Smith",
+    "class": "theta",
+    "major": "Data Science",
+    "year": "Junior",
+    "photo": "../assets/people/JaseSmith.webp",
+    "linkedin": "https://www.linkedin.com/in/jase-smith-293424336/"
+  },
+  {
+    "id": "jay-sarkar",
+    "name": "Jay Sarkar",
+    "class": "theta",
+    "major": "Aerospace Engineering",
+    "year": "Sophomore",
+    "photo": "../assets/people/JaySarkar.webp",
+    "linkedin": "https://www.linkedin.com/in/jaysark/"
+  },
+  {
+    "id": "lucia-grasso",
+    "name": "Lucia Grasso",
+    "class": "theta",
+    "major": "Information Analysis",
+    "year": "Junior",
+    "photo": "../assets/people/LuciaGrasso.webp",
+    "linkedin": "https://www.linkedin.com/in/lucia-grasso/"
+  },
+  {
+    "id": "lynn-van",
+    "name": "Lynn Van",
+    "class": "theta",
+    "major": "Information Analysis",
+    "year": "Sophomore",
+    "photo": "../assets/people/LynnVan.webp",
+    "linkedin": "https://www.linkedin.com/in/lynn-van-aaaa4830b/"
+  },
+  {
+    "id": "owen-bogda",
+    "name": "Owen Bogda",
+    "class": "theta",
+    "major": "Computer Engineering",
+    "year": "Junior",
+    "photo": "../assets/people/OwenBogda.webp",
+    "linkedin": "https://www.linkedin.com/in/owen-bogda/"
+  },
+  {
+    "id": "sahasra-potla",
+    "name": "Sahasra Potla",
+    "class": "theta",
+    "major": "Data Science",
+    "year": "Sophomore",
+    "photo": "../assets/people/SahasraPotla.webp",
+    "linkedin": "https://www.linkedin.com/in/sahasra-potla/"
+  },
+  {
+    "id": "sanika-vemali",
+    "name": "Sanika Vemali",
+    "class": "theta",
+    "major": "Data Science",
+    "year": "Sophomore",
+    "photo": "../assets/people/SanikaVemali.webp"
+  },
+  {
+    "id": "sean-kang",
+    "name": "Sean Kang",
+    "class": "theta",
+    "major": "Mechanical Engineering",
+    "year": "Sophomore",
+    "photo": "../assets/people/SeanKang.webp",
+    "linkedin": "https://www.linkedin.com/in/seankangg/"
+  },
+  {
+    "id": "thewfic-anwar",
+    "name": "Thewfic Anwar",
+    "class": "theta",
+    "major": "Computer Science",
+    "year": "Junior",
+    "photo": "../assets/people/ThewficAnwar.webp",
+    "linkedin": "https://www.linkedin.com/in/thewficanwar/"
+  },
+  {
+    "id": "yoav-manor",
+    "name": "Yoav Manor",
+    "class": "theta",
+    "major": "Computer Science",
+    "year": "Sophomore",
+    "photo": "../assets/people/YoavManor.webp",
+    "linkedin": "https://www.linkedin.com/in/yoav-manor/"
+  },
+  {
+    "id": "zaara-seemeen",
+    "name": "Zaara Seemeen",
+    "class": "theta",
+    "major": "Computer Science",
+    "year": "Sophomore",
+    "photo": "../assets/people/ZaaraSeemeen.webp",
+    "linkedin": "https://www.linkedin.com/in/zaara-seemeen17/"
+  }
+]

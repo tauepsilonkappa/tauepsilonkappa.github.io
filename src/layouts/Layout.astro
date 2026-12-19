@@ -1,0 +1,37 @@
+---
+import icon from "../assets/tekPics/Icon.png";
+import Footer from "../components/Footer.astro";
+import Header from "../components/Header.astro";
+import "../styles/global.css";
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const {
+  title,
+  description = "Tau Epsilon Kappa is a co-ed professional technology fraternity at the University of Michigan.",
+} = Astro.props;
+const fullTitle = title ? `${title} | Tau Epsilon Kappa` : "Tau Epsilon Kappa";
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)} />
+    <link rel="icon" type="image/png" href={icon.src} />
+  </head>
+  <body>
+    <a href="#main">Skip to main content</a>
+    <Header />
+    <main id="main">
+      <slot />
+    </main>
+    <Footer />
+  </body>
+</html>
