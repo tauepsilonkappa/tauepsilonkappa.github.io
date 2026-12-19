@@ -29,8 +29,8 @@ const companies = [
 ---
 
 <section class="section wrap">
-  <h2>Our network: where we are now</h2>
-  <ul>
+  <h2>Our Network</h2>
+  <ul class="logos">
     {
       companies.map(({ name, size, src }) => (
         <li>
@@ -40,6 +40,28 @@ const companies = [
     }
   </ul>
 </section>
+
+<script>
+  const list = document.querySelector<HTMLElement>(".logos");
+  // Without JavaScript or with reduced motion, the logos are simply visible.
+  if (list && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries
+          .filter((entry) => entry.isIntersecting)
+          .forEach(({ target }, i) => {
+            // Logos that scroll in together appear one after another.
+            (target as HTMLElement).style.transitionDelay = `${i * 20}ms`;
+            target.classList.add("shown");
+            observer.unobserve(target);
+          });
+      },
+      { rootMargin: "0px 0px -10% 0px" },
+    );
+    list.classList.add("reveal");
+    for (const logo of list.children) observer.observe(logo);
+  }
+</script>
 
 <style>
   h2 {
@@ -60,6 +82,27 @@ const companies = [
     grid-template-rows: 100%;
     place-items: center;
     height: 88px;
+  }
+
+  /* `reveal` and `shown` are added by the script above. Only the logo moves,
+     so its list item stays put for the scroll check. */
+  .reveal li {
+    opacity: 0;
+  }
+
+  .reveal li img {
+    transform: translateY(24px);
+  }
+
+  .reveal li.shown {
+    opacity: 1;
+    transition: opacity 0.6s ease-out;
+  }
+
+  .reveal li.shown img {
+    transform: none;
+    transition: transform 0.6s ease-out;
+    transition-delay: inherit;
   }
 
   @media (max-width: 860px) {

@@ -26,20 +26,7 @@ const { rows } = Astro.props;
       </div>
     ))
   }
-  <div class="wrap">
-    <button type="button" aria-pressed="false">Pause photos</button>
-  </div>
 </section>
-
-<script>
-  for (const banner of document.querySelectorAll<HTMLElement>(".banner")) {
-    const button = banner.querySelector("button")!;
-    button.addEventListener("click", () => {
-      const paused = banner.classList.toggle("paused");
-      button.setAttribute("aria-pressed", String(paused));
-    });
-  }
-</script>
 
 <style>
   .banner {
@@ -55,11 +42,6 @@ const { rows } = Astro.props;
 
   .row:nth-child(even) {
     animation-direction: reverse;
-  }
-
-  .row:hover,
-  .paused .row {
-    animation-play-state: paused;
   }
 
   ul {
@@ -80,26 +62,6 @@ const { rows } = Astro.props;
     object-fit: cover;
   }
 
-  .wrap {
-    text-align: right;
-  }
-
-  button {
-    padding: 6px 0;
-    border: 0;
-    background: none;
-    color: var(--muted);
-    font: inherit;
-    font-size: 0.9375rem;
-    text-decoration: underline;
-    cursor: pointer;
-  }
-
-  button[aria-pressed="true"] {
-    color: var(--navy);
-    font-weight: 600;
-  }
-
   @keyframes slide {
     to {
       transform: translateX(-50%);
@@ -112,8 +74,7 @@ const { rows } = Astro.props;
       overflow-x: auto;
     }
 
-    ul[aria-hidden],
-    button {
+    ul[aria-hidden] {
       display: none;
     }
   }
