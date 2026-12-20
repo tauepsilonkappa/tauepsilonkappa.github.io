@@ -23,8 +23,8 @@
     "id": "esha-kaul",
     "name": "Esha Kaul",
     "class": "founders",
-    "role": "Product Manager",
-    "company": "Capital One",
+    "role": "Co-Founder",
+    "company": "Chunni",
     "degree": "BS Computer Science '24",
     "photo": "../assets/people/EshaKaul.webp",
     "linkedin": "https://www.linkedin.com/in/esha-kaul/"
@@ -113,8 +113,8 @@
     "id": "daphne-tsai",
     "name": "Daphne Tsai",
     "class": "founding",
-    "role": "UX Designer",
-    "company": "Google",
+    "role": "Robotics Engineer",
+    "company": "KEF Robotics",
     "degree": "MEng Computer Science '24",
     "photo": "../assets/people/DaphneTsai.webp",
     "linkedin": "https://www.linkedin.com/in/dvtsai/"
@@ -313,8 +313,8 @@
     "id": "ally-vern",
     "name": "Ally Vern",
     "class": "alpha",
-    "role": "UX Designer",
-    "company": "Freelance",
+    "role": "Ecommerce Specialist",
+    "company": "OPTYO",
     "degree": "BSI UX Design '24",
     "photo": "../assets/people/AllyVern.webp",
     "linkedin": "https://www.linkedin.com/in/allyvern/"
