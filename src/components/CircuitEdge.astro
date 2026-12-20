@@ -1,0 +1,43 @@
+---
+// A narrower circuit for phones and portrait tablets. It stays within its half of the
+// screen, so the mirrored copy on the other side never crosses it.
+interface Props {
+  /** `top` fits above the title; `side` runs beside the photos. */
+  part: "top" | "side";
+}
+
+const { part } = Astro.props;
+const parts = {
+  top: {
+    height: 44,
+    traces: [
+      { d: "M0 10H84L98 24H124", end: [131, 24] },
+      { d: "M0 24H48L58 34H76", end: [83, 34] },
+    ],
+  },
+  side: {
+    height: 340,
+    traces: [
+      { d: "M0 48H66L92 74H136", end: [143, 74] },
+      { d: "M0 80H44L80 116H104", end: [111, 116] },
+      { d: "M0 112H24L68 156H140", end: [147, 156] },
+      { d: "M0 206H44L62 224", end: [67, 229] },
+      { d: "M0 232H30L64 266H78", end: [85, 266] },
+      { d: "M0 258H16L50 292V300", end: [50, 307] },
+      { d: "M0 290H14L26 302", end: [31, 307] },
+    ],
+  },
+};
+const { height, traces } = parts[part];
+---
+
+<svg viewBox={`0 0 180 ${height}`} fill="none" stroke="currentColor" stroke-width="2.25" aria-hidden="true">
+  {
+    traces.map(({ d, end: [cx, cy] }) => (
+      <>
+        <path d={d} />
+        <circle cx={cx} cy={cy} r="7" />
+      </>
+    ))
+  }
+</svg>
