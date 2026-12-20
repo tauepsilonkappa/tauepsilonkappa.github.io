@@ -186,7 +186,7 @@
     "role": "Machine Learning Engineer",
     "company": "PETRONAS Digital",
     "degree": "Cognitive Science & Computer Science '24",
-    "photo": "../assets/people/VelynKwok.webp",
+    "photo": "../assets/people/VelynKwok-cropped.webp",
     "linkedin": "https://www.linkedin.com/in/velynkwok/"
   },
   {
@@ -196,7 +196,7 @@
     "role": "Software Engineer",
     "company": "Blackstone",
     "degree": "BS Computer Science '24",
-    "photo": "../assets/people/MollieGoetze.webp",
+    "photo": "../assets/people/MollieGoetze-cropped.webp",
     "linkedin": "https://www.linkedin.com/in/mollie-goetze-17b4161b0/"
   },
   {
@@ -366,7 +366,7 @@
     "role": "Software Engineer",
     "company": "Siemens Digital Industries Software",
     "degree": "BSE Computer Engineering '25",
-    "photo": "../assets/people/JohnBorin.webp",
+    "photo": "../assets/people/JohnBorin-cropped.webp",
     "linkedin": "https://www.linkedin.com/in/john-borin-033475215/"
   },
   {
@@ -376,7 +376,7 @@
     "role": "Software Engineer",
     "company": "GEICO",
     "degree": "BS Computer Science '25",
-    "photo": "../assets/people/KeeganKipke.webp",
+    "photo": "../assets/people/KeeganKipke-cropped.webp",
     "linkedin": "https://www.linkedin.com/in/keegan-kipke/"
   },
   {
@@ -386,6 +386,7 @@
     "role": "Software Engineer in Test",
     "company": "Nasdaq",
     "degree": "Computer Science & Statistics '24",
+    "photo": "../assets/people/ShauryaGunderia-cropped.webp",
     "linkedin": "https://www.linkedin.com/in/shaurya-gunderia-58ab871b5/"
   },
   {
@@ -395,7 +396,7 @@
     "role": "Founder",
     "company": "SYNC'D",
     "degree": "Computer Science & Biomedical Engineering '26",
-    "photo": "../assets/people/MinaliKapadia.webp",
+    "photo": "../assets/people/MinaliKapadia-cropped.webp",
     "linkedin": "https://www.linkedin.com/in/minalikapadia/"
   },
   {
@@ -405,7 +406,7 @@
     "role": "",
     "company": "",
     "degree": "BS Computer Science '24",
-    "photo": "../assets/people/RohanGhantasala.webp",
+    "photo": "../assets/people/RohanGhantasala-cropped.webp",
     "linkedin": "https://www.linkedin.com/in/rohan-ghantasala-652264218/"
   },
   {
@@ -415,7 +416,7 @@
     "role": "",
     "company": "",
     "degree": "Computer Science & Statistics '23",
-    "photo": "../assets/people/RaghavRamesh.webp",
+    "photo": "../assets/people/RaghavRamesh-cropped.webp",
     "linkedin": "https://www.linkedin.com/in/raghav-ramesh-379863206/"
   },
   {
@@ -425,7 +426,7 @@
     "role": "",
     "company": "",
     "degree": "BSI Information Analysis '24",
-    "photo": "../assets/people/KiranKrishnan.webp",
+    "photo": "../assets/people/KiranKrishnan-cropped.webp",
     "linkedin": "https://www.linkedin.com/in/kiran-krishnan-7a4ba822a/"
   },
   {
@@ -435,7 +436,7 @@
     "role": "Member of Technical Staff",
     "company": "OpenAI",
     "degree": "BSE Computer Science '24",
-    "photo": "../assets/people/JamesChu.webp",
+    "photo": "../assets/people/JamesChu-cropped.webp",
     "linkedin": "https://www.linkedin.com/in/jamesdchu/"
   },
   {
@@ -445,7 +446,7 @@
     "role": "Business Analyst",
     "company": "Detroit Tigers",
     "degree": "BSI Information Analysis '24",
-    "photo": "../assets/people/AbbyFinn.webp",
+    "photo": "../assets/people/AbbyFinn-cropped.webp",
     "linkedin": "https://www.linkedin.com/in/abigail-finn-0700aa173/"
   },
   {
@@ -455,7 +456,7 @@
     "role": "Senior Analyst",
     "company": "EY-Parthenon",
     "degree": "Cognitive Science & Computer Science '24",
-    "photo": "../assets/people/TavanyaSeth.webp",
+    "photo": "../assets/people/TavanyaSeth-cropped.webp",
     "linkedin": "https://www.linkedin.com/in/tavanya-seth-a13561202/"
   },
   {
@@ -465,7 +466,7 @@
     "role": "",
     "company": "",
     "degree": "BSE Computer Science '26",
-    "photo": "../assets/people/AditiLocula.webp",
+    "photo": "../assets/people/AditiLocula-cropped.webp",
     "linkedin": "https://www.linkedin.com/in/aditi-locula/"
   },
   {
@@ -475,7 +476,7 @@
     "role": "Software Engineer",
     "company": "Ally",
     "degree": "BS Computer Science '26",
-    "photo": "../assets/people/NainaNagar.webp",
+    "photo": "../assets/people/NainaNagar-cropped.webp",
     "linkedin": "https://www.linkedin.com/in/naina-nagar/"
   },
   {
@@ -485,7 +486,7 @@
     "role": "Analyst",
     "company": "BlackRock",
     "degree": "BS Computer Science '25",
-    "photo": "../assets/people/NikiSubramaniam.webp",
+    "photo": "../assets/people/NikiSubramaniam-cropped.webp",
     "linkedin": "https://www.linkedin.com/in/nikitha-subramaniam/"
   },
   {
@@ -495,7 +496,7 @@
     "role": "Software Engineer",
     "company": "Amazon",
     "degree": "BSE Computer Science '25",
-    "photo": "../assets/people/JordanChen.webp",
+    "photo": "../assets/people/JordanChen-cropped.webp",
     "linkedin": "https://www.linkedin.com/in/jordan-chen-5a8763141/"
   },
   {
@@ -505,6 +506,7 @@
     "role": "Senior Analyst",
     "company": "Goldman Sachs",
     "degree": "BSE Industrial & Operations Engineering '25",
+    "photo": "../assets/people/PriyaKalra.webp",
     "linkedin": "https://www.linkedin.com/in/priya-kalra1/"
   },
   {
@@ -514,7 +516,7 @@
     "role": "Private Wealth Analyst",
     "company": "Brookfield",
     "degree": "BSI Information Analysis '25",
-    "photo": "../assets/people/ZoeVickery.webp",
+    "photo": "../assets/people/ZoeVickery-cropped.webp",
     "linkedin": "https://www.linkedin.com/in/zrvickery/"
   },
   {
@@ -726,6 +728,26 @@
     "degree": "Business Analytics '26",
     "photo": "../assets/people/JessicaAzucena.webp",
     "linkedin": "https://www.linkedin.com/in/jessicaazucenaumich/"
+  },
+  {
+    "id": "lena-bibbo",
+    "name": "Lena Bibbo",
+    "class": "beta",
+    "role": "Consumer Analyst",
+    "company": "KeyBank",
+    "degree": "BSI Information Analysis '25",
+    "photo": "../assets/people/LenaBibbo-cropped.webp",
+    "linkedin": "https://www.linkedin.com/in/lena-bibbo-a8734b198/"
+  },
+  {
+    "id": "haley-robinson",
+    "name": "Haley Robinson",
+    "class": "beta",
+    "role": "Credit Trading Analyst",
+    "company": "Wells Fargo",
+    "degree": "BA Economics '26",
+    "photo": "../assets/people/HaleyRobinson-cropped.webp",
+    "linkedin": "https://www.linkedin.com/in/haley-robinson-/"
   },
   {
     "id": "andrew-wang",
