@@ -29,7 +29,7 @@ const events: Event[] = [
   { name: "DEI Panel", art: yoshi, text: "Hear from members about diversity, equity, and inclusion." },
   { name: "Meet & Greet #1", art: friends, text: "Hang out with the brothers and get to know us." },
   { name: "Meet & Greet #2", art: donkeyKong, text: "Another chance to hang out and ask us anything." },
-  { name: "Applications Due", art: bowser, text: "Face the final boss and submit your application." },
+  { name: "Applications Due", art: bowser, text: "Submit your application!" },
 ];
 const datesSet = events.every(({ date }) => date);
 
@@ -64,7 +64,7 @@ const stars = [[4, 12], [13, 20], [22, 8], [31, 20], [43, 10], [52, 26], [61, 7]
           </div>
           <p>
             We welcome freshmen and sophomores from every major.
-            {!datesSet && " Follow us on Instagram to hear when the next rush dates are set."}
+            {!datesSet && " Follow us on Instagram to hear when winter rush dates are set!"}
           </p>
           <div class="actions">
             <a class="press red" href="https://www.instagram.com/tekumich/">Follow @tekumich</a>
@@ -86,8 +86,8 @@ const stars = [[4, 12], [13, 20], [22, 8], [31, 20], [43, 10], [52, 26], [61, 7]
       <h2>Select a stage</h2>
       <p class="note">
         {datesSet
-          ? "Here is everything happening this rush."
-          : "These are the events to expect. Dates for next semester are not set yet."}
+          ? "Come meet us at our winter rush events!"
+          : "Come meet us at our winter rush events! Dates have not been set yet."}
       </p>
       <ol>
         {events.map(({ name, text, art, date }, i) => (
