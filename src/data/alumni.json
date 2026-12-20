@@ -146,6 +146,7 @@
     "role": "Account Manager",
     "company": "Rohde & Schwarz",
     "degree": "BSE Materials Science & Engineering '24",
+    "photo": "../assets/people/CollinMcManus.webp",
     "linkedin": "https://www.linkedin.com/in/collinmcmanus/"
   },
   {
@@ -155,6 +156,7 @@
     "role": "Software Engineer",
     "company": "Ford",
     "degree": "BS Computer Science '24",
+    "photo": "../assets/people/ShreyaVuriti.webp",
     "linkedin": "https://www.linkedin.com/in/shreya-vuriti/"
   },
   {
@@ -164,6 +166,7 @@
     "role": "",
     "company": "",
     "degree": "Computer Science '25",
+    "photo": "../assets/people/SamHanson.webp",
     "linkedin": "https://www.linkedin.com/in/hansonsa/"
   },
   {
@@ -173,6 +176,7 @@
     "role": "Supply Chain & Operations Consultant",
     "company": "EY",
     "degree": "BSE Industrial & Operations Engineering '24",
+    "photo": "../assets/people/TrishaChatterjee.webp",
     "linkedin": "https://www.linkedin.com/in/trisha-chatterjee/"
   },
   {
@@ -182,6 +186,7 @@
     "role": "Machine Learning Engineer",
     "company": "PETRONAS Digital",
     "degree": "Cognitive Science & Computer Science '24",
+    "photo": "../assets/people/VelynKwok.webp",
     "linkedin": "https://www.linkedin.com/in/velynkwok/"
   },
   {
@@ -191,6 +196,7 @@
     "role": "Software Engineer",
     "company": "Blackstone",
     "degree": "BS Computer Science '24",
+    "photo": "../assets/people/MollieGoetze.webp",
     "linkedin": "https://www.linkedin.com/in/mollie-goetze-17b4161b0/"
   },
   {
@@ -200,6 +206,7 @@
     "role": "Process Engineer 1",
     "company": "PCC Airfoils",
     "degree": "Materials Science & Engineering, Astronomy '24",
+    "photo": "../assets/people/CharlesKhayat.webp",
     "linkedin": "https://www.linkedin.com/in/charles-khayat-90924b22b/"
   },
   {
@@ -209,6 +216,7 @@
     "role": "Associate Consultant",
     "company": "L.E.K. Consulting",
     "degree": "Economics '24",
+    "photo": "../assets/people/JustinSellers.webp",
     "linkedin": "https://www.linkedin.com/in/justinbsellers/"
   },
   {
@@ -218,6 +226,7 @@
     "role": "Co-Founder",
     "company": "Clipt",
     "degree": "BS Computer Science & Statistics '24",
+    "photo": "../assets/people/AnantBajaj.webp",
     "linkedin": "https://www.linkedin.com/in/anantbajaj/"
   },
   {
@@ -227,6 +236,7 @@
     "role": "Customer Development",
     "company": "Analog Devices",
     "degree": "BSE Robotics '24",
+    "photo": "../assets/people/NicholasDib.webp",
     "linkedin": "https://www.linkedin.com/in/nicholas-dib/"
   },
   {
@@ -236,6 +246,7 @@
     "role": "Senior Associate Product Manager",
     "company": "Capital One",
     "degree": "BSE Computer Science '25",
+    "photo": "../assets/people/HannahSoderstrom.webp",
     "linkedin": "https://www.linkedin.com/in/hannah-soderstrom-220149a6/"
   },
   {
@@ -245,6 +256,7 @@
     "role": "Marine Engineer",
     "company": "Rocket Lab",
     "degree": "BSE Naval Architecture & Marine Engineering '24",
+    "photo": "../assets/people/ChristianPepe.webp",
     "linkedin": "https://www.linkedin.com/in/christianpepe/"
   },
   {
@@ -254,6 +266,7 @@
     "role": "Software Engineer",
     "company": "Netflix",
     "degree": "BS Computer Science '24",
+    "photo": "../assets/people/HannahKovinsky.webp",
     "linkedin": "https://www.linkedin.com/in/hkovin/"
   },
   {
@@ -353,6 +366,7 @@
     "role": "Software Engineer",
     "company": "Siemens Digital Industries Software",
     "degree": "BSE Computer Engineering '25",
+    "photo": "../assets/people/JohnBorin.webp",
     "linkedin": "https://www.linkedin.com/in/john-borin-033475215/"
   },
   {
@@ -362,6 +376,7 @@
     "role": "Software Engineer",
     "company": "GEICO",
     "degree": "BS Computer Science '25",
+    "photo": "../assets/people/KeeganKipke.webp",
     "linkedin": "https://www.linkedin.com/in/keegan-kipke/"
   },
   {
@@ -380,6 +395,7 @@
     "role": "Founder",
     "company": "SYNC'D",
     "degree": "Computer Science & Biomedical Engineering '26",
+    "photo": "../assets/people/MinaliKapadia.webp",
     "linkedin": "https://www.linkedin.com/in/minalikapadia/"
   },
   {
@@ -389,6 +405,7 @@
     "role": "",
     "company": "",
     "degree": "BS Computer Science '24",
+    "photo": "../assets/people/RohanGhantasala.webp",
     "linkedin": "https://www.linkedin.com/in/rohan-ghantasala-652264218/"
   },
   {
@@ -398,6 +415,7 @@
     "role": "",
     "company": "",
     "degree": "Computer Science & Statistics '23",
+    "photo": "../assets/people/RaghavRamesh.webp",
     "linkedin": "https://www.linkedin.com/in/raghav-ramesh-379863206/"
   },
   {
@@ -407,6 +425,7 @@
     "role": "",
     "company": "",
     "degree": "BSI Information Analysis '24",
+    "photo": "../assets/people/KiranKrishnan.webp",
     "linkedin": "https://www.linkedin.com/in/kiran-krishnan-7a4ba822a/"
   },
   {
@@ -416,6 +435,7 @@
     "role": "Member of Technical Staff",
     "company": "OpenAI",
     "degree": "BSE Computer Science '24",
+    "photo": "../assets/people/JamesChu.webp",
     "linkedin": "https://www.linkedin.com/in/jamesdchu/"
   },
   {
@@ -425,6 +445,7 @@
     "role": "Business Analyst",
     "company": "Detroit Tigers",
     "degree": "BSI Information Analysis '24",
+    "photo": "../assets/people/AbbyFinn.webp",
     "linkedin": "https://www.linkedin.com/in/abigail-finn-0700aa173/"
   },
   {
@@ -434,6 +455,7 @@
     "role": "Senior Analyst",
     "company": "EY-Parthenon",
     "degree": "Cognitive Science & Computer Science '24",
+    "photo": "../assets/people/TavanyaSeth.webp",
     "linkedin": "https://www.linkedin.com/in/tavanya-seth-a13561202/"
   },
   {
@@ -443,6 +465,7 @@
     "role": "",
     "company": "",
     "degree": "BSE Computer Science '26",
+    "photo": "../assets/people/AditiLocula.webp",
     "linkedin": "https://www.linkedin.com/in/aditi-locula/"
   },
   {
@@ -452,6 +475,7 @@
     "role": "Software Engineer",
     "company": "Ally",
     "degree": "BS Computer Science '26",
+    "photo": "../assets/people/NainaNagar.webp",
     "linkedin": "https://www.linkedin.com/in/naina-nagar/"
   },
   {
@@ -461,6 +485,7 @@
     "role": "Analyst",
     "company": "BlackRock",
     "degree": "BS Computer Science '25",
+    "photo": "../assets/people/NikiSubramaniam.webp",
     "linkedin": "https://www.linkedin.com/in/nikitha-subramaniam/"
   },
   {
@@ -470,6 +495,7 @@
     "role": "Software Engineer",
     "company": "Amazon",
     "degree": "BSE Computer Science '25",
+    "photo": "../assets/people/JordanChen.webp",
     "linkedin": "https://www.linkedin.com/in/jordan-chen-5a8763141/"
   },
   {
@@ -488,6 +514,7 @@
     "role": "Private Wealth Analyst",
     "company": "Brookfield",
     "degree": "BSI Information Analysis '25",
+    "photo": "../assets/people/ZoeVickery.webp",
     "linkedin": "https://www.linkedin.com/in/zrvickery/"
   },
   {
