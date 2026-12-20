@@ -1,0 +1,95 @@
+---
+// A solid button with circuit traces running in from both ends, echoing the TEK logo.
+// On hover the traces light up toward the label and their nodes fill in.
+interface Props {
+  href: string;
+}
+
+const { href } = Astro.props;
+const traces = [
+  { d: "M0 20H14L22 12H26", end: [30, 12] },
+  { d: "M0 30H34", end: [38, 30] },
+  { d: "M0 40H14L22 48H26", end: [30, 48] },
+];
+---
+
+<a class="button solid circuit" href={href}>
+  {
+    ["left", "right"].map((side) => (
+      <svg class={side} viewBox="0 0 44 60" width="44" height="60" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+        {traces.map(({ d, end: [cx, cy] }) => (
+          <>
+            <path class="base" d={d} />
+            <path class="glow" d={d} pathLength="1" />
+            <circle cx={cx} cy={cy} r="4" />
+          </>
+        ))}
+      </svg>
+    ))
+  }
+  <slot />
+</a>
+
+<style>
+  .circuit {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    height: 60px;
+    padding: 0 54px;
+    border: 0;
+    overflow: hidden;
+    box-shadow: var(--shadow);
+    font-family: var(--display);
+    font-size: 1.0625rem;
+    line-height: 1;
+    white-space: nowrap;
+    transition: background 0.2s, box-shadow 0.2s, transform 0.2s;
+  }
+
+  svg {
+    position: absolute;
+    top: 0;
+    left: 0;
+  }
+
+  .right {
+    right: 0;
+    left: auto;
+    transform: scaleX(-1);
+  }
+
+  .base,
+  circle {
+    stroke: rgb(255 255 255 / 45%);
+  }
+
+  .glow {
+    stroke-dasharray: 1 2;
+    stroke-dashoffset: 1.1;
+    transition: stroke-dashoffset 0.35s ease-out;
+  }
+
+  circle {
+    fill: transparent;
+    transition: fill 0.2s, stroke 0.2s;
+  }
+
+  .circuit:hover,
+  .circuit:focus-visible {
+    box-shadow: var(--shadow-lift);
+    transform: translateY(-2px);
+  }
+
+  .circuit:hover .glow,
+  .circuit:focus-visible .glow {
+    stroke-dashoffset: 0;
+  }
+
+  .circuit:hover circle,
+  .circuit:focus-visible circle {
+    fill: currentColor;
+    stroke: currentColor;
+    transition-delay: 0.25s;
+  }
+</style>
