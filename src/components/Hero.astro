@@ -69,7 +69,8 @@ const { title, intro, photos } = Astro.props;
     };
 
     hero.addEventListener("pointermove", (event) => {
-      if (event.pointerType !== "mouse") return;
+      // `data-busy` is set while the homepage types its tagline: the first glow can stall the screen.
+      if (event.pointerType !== "mouse" || hero.dataset.busy !== undefined) return;
       x = event.clientX;
       y = event.clientY;
       lit.classList.add("on");

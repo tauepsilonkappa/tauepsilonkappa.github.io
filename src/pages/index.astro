@@ -31,6 +31,13 @@ import Network from "../components/Network.astro";
 import PhotoBanner from "../components/PhotoBanner.astro";
 import Layout from "../layouts/Layout.astro";
 
+// Typed out in turn under the title. With reduced motion, only the first one shows.
+const taglines = [
+  "Premier co-ed professional technology fraternity at the University of Michigan",
+  "Founded at the University of Michigan in 2022",
+  "Affiliated with the University of Michigan's School of Information",
+];
+
 const rows = [
   [
     { src: groupPic, alt: "The chapter in business attire" },
@@ -92,10 +99,95 @@ const values = [
       { src: hoodie, alt: "A member in a Tau Epsilon Kappa hoodie looking out at the water" },
     ]}
   >
-    <p>
-      The premier co-ed professional technology fraternity at the University of
-      Michigan.
-    </p>
+    <p class="tagline">{taglines[0]}</p>
+    {/* Types and deletes each tagline in turn. Inline, so the full text never flashes first. */}
+    <script is:inline define:vars={{ taglines }}>
+      (() => {
+        if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+        // Speeds are ms per letter; a whole number of screen frames keeps them even.
+        const TYPE = 1000 / 30;
+        const DELETE = 1000 / 60;
+        const HOLD = 3000; // ms a finished sentence stays
+        const GAP = 400; // ms before the next one starts
+        const MAX_WAIT = 2500; // ms to wait for a slow page before starting
+
+        const line = document.querySelector(".tagline");
+        const hero = line.closest(".hero");
+        hero.dataset.busy = ""; // holds back the mouse glow; see Hero.astro
+
+        // Screen readers get every sentence at once. On screen, the sentences are
+        // stacked with hidden letters, which reserves room for the longest one.
+        line.innerHTML = '<span class="full"></span><span class="letters" aria-hidden="true"><i class="caret"></i></span>';
+        const [full, letters, caret] = line.querySelectorAll(".full, .letters, .caret");
+        full.textContent = `${taglines.join(". ")}.`;
+        const rows = taglines.map((text) => {
+          const row = document.createElement("span");
+          row.className = "row";
+          for (const char of text) {
+            const letter = char === " " ? char : document.createElement("span");
+            if (char !== " ") letter.textContent = char;
+            row.append(letter);
+          }
+          letters.append(row);
+          return row;
+        });
+
+        // Where the cursor sits after a letter, or before the first one.
+        const after = (spans, i) => {
+          const span = spans[Math.max(i, 0)];
+          return `translate(${span.offsetLeft + (i < 0 ? 0 : span.offsetWidth)}px, ${span.offsetTop}px)`;
+        };
+
+        // These animations run outside the page's main thread, so other scripts
+        // and browser extensions can't freeze them halfway.
+        const animate = async (row, typing) => {
+          const spans = [...row.children];
+          const count = spans.length;
+          const timing = { duration: count * (typing ? TYPE : DELETE), fill: "both" };
+          const [from, to] = typing ? [0, 1] : [1, 0];
+          const running = spans.map((span, i) => {
+            const offset = (typing ? i : count - 1 - i) / count;
+            return span.animate([{ opacity: from }, { opacity: from, offset }, { opacity: to, offset }, { opacity: to }], timing);
+          });
+          const stops = spans.map((_, i) => ({
+            transform: after(spans, typing ? i : count - 2 - i),
+            offset: i / count,
+            easing: "step-end",
+          }));
+          running.push(caret.animate([...stops, { ...stops.at(-1), offset: 1 }], timing));
+          letters.classList.remove("waiting");
+          await running.at(-1).finished;
+
+          row.classList.toggle("shown", typing);
+          caret.style.transform = stops.at(-1).transform;
+          for (const animation of running) animation.cancel();
+          letters.classList.add("waiting");
+        };
+
+        addEventListener("resize", () => {
+          const row = letters.querySelector(".shown");
+          if (row) caret.style.transform = after([...row.children], row.children.length - 1);
+        });
+
+        const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+        const run = async () => {
+          for (let i = 0; ; i = (i + 1) % rows.length) {
+            await wait(GAP);
+            await animate(rows[i], true);
+            delete hero.dataset.busy;
+            await wait(HOLD);
+            await animate(rows[i], false);
+          }
+        };
+
+        // Loading and drawing the photos can stall the screen, so let that finish first.
+        const loaded = new Promise((resolve) => addEventListener("load", resolve, { once: true }));
+        const ready = loaded.then(() =>
+          Promise.allSettled([document.fonts.ready, ...[...document.querySelectorAll(".hero img")].map((img) => img.decode())]),
+        );
+        Promise.race([ready, wait(MAX_WAIT)]).then(run);
+      })();
+    </script>
     <div class="actions">
       <a class="button solid" href="/rush/">Rush TEK</a>
     </div>
@@ -142,6 +234,54 @@ const values = [
 </script>
 
 <style>
+  /* The spans inside are added by the script, so they need :global. */
+  .tagline :global(.full) {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+
+  .tagline :global(.letters) {
+    position: relative;
+    display: grid;
+  }
+
+  .tagline :global(.row) {
+    grid-area: 1 / 1;
+  }
+
+  .tagline :global(.row span) {
+    opacity: 0;
+  }
+
+  .tagline :global(.row.shown span) {
+    opacity: 1;
+  }
+
+  .tagline :global(.caret) {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 2px;
+    height: 1.3em;
+    margin-left: 2px;
+    background: var(--navy);
+    transform: translateY(0.15em);
+  }
+
+  .tagline :global(.waiting .caret) {
+    animation: blink 1s steps(1) infinite;
+  }
+
+  @keyframes blink {
+    50%,
+    100% {
+      opacity: 0;
+    }
+  }
+
   .about {
     display: grid;
     grid-template-columns: 1.1fr 1fr;
