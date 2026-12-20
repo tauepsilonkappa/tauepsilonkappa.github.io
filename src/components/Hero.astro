@@ -15,11 +15,15 @@ const { title, intro, photos } = Astro.props;
 
 <section class="hero">
   <div class="art" aria-hidden="true">
-    <span class="orb one"></span>
     <span class="orb two"></span>
     <span class="orb three"></span>
     <div class="trace left"><Circuit /></div>
     <div class="trace right"><Circuit /></div>
+    {/* A darker copy of the circuit, revealed only around the mouse. */}
+    <div class="lit">
+      <div class="trace left"><Circuit /></div>
+      <div class="trace right"><Circuit /></div>
+    </div>
   </div>
   <div class="wrap">
     <div class="copy">
@@ -38,6 +42,46 @@ const { title, intro, photos } = Astro.props;
     </div>
   </div>
 </section>
+
+<script>
+  const hero = document.querySelector<HTMLElement>(".hero");
+  const lit = hero?.querySelector<HTMLElement>(".lit");
+  if (hero && lit && matchMedia("(hover: hover) and (prefers-reduced-motion: no-preference)").matches) {
+    const REACH = 70; // px from the mouse at which a circle fills in
+    const nodes = [...lit.querySelectorAll("circle")];
+    let x = 0;
+    let y = 0;
+    let frame = 0;
+
+    const draw = () => {
+      frame = 0;
+      const box = lit.getBoundingClientRect();
+      lit.style.setProperty("--x", `${x - box.left}px`);
+      lit.style.setProperty("--y", `${y - box.top}px`);
+      const centers = nodes.map((node) => {
+        const { left, top, width, height } = node.getBoundingClientRect();
+        return [left + width / 2, top + height / 2];
+      });
+      nodes.forEach((node, i) => {
+        node.classList.toggle("near", Math.hypot(centers[i][0] - x, centers[i][1] - y) < REACH);
+      });
+    };
+
+    hero.addEventListener("pointermove", (event) => {
+      if (event.pointerType !== "mouse") return;
+      x = event.clientX;
+      y = event.clientY;
+      lit.classList.add("on");
+      frame ||= requestAnimationFrame(draw);
+    });
+    hero.addEventListener("pointerleave", () => {
+      cancelAnimationFrame(frame);
+      frame = 0;
+      lit.classList.remove("on");
+      for (const node of nodes) node.classList.remove("near");
+    });
+  }
+</script>
 
 <style>
   .hero {
@@ -62,14 +106,6 @@ const { title, intro, photos } = Astro.props;
     border-radius: 50%;
     background: linear-gradient(200deg, rgb(41 55 134 / 3%) 25%, rgb(41 55 134 / 24%));
     filter: blur(10px);
-  }
-
-  .one {
-    top: -14%;
-    left: 15%;
-    width: 480px;
-    height: 480px;
-    transform: rotate(60deg);
   }
 
   .two {
@@ -105,6 +141,34 @@ const { title, intro, photos } = Astro.props;
   .right {
     right: 0;
     transform: scaleX(-1);
+  }
+
+  .lit {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    transition: opacity 0.4s;
+    mask-image: radial-gradient(circle 240px at var(--x, 50%) var(--y, 50%), #000 15%, transparent);
+  }
+
+  .lit.on {
+    opacity: 1;
+  }
+
+  .lit .trace {
+    color: rgb(41 55 134 / 60%);
+  }
+
+  .lit :global(circle) {
+    fill: transparent;
+    transform-box: fill-box;
+    transform-origin: center;
+    transition: fill 0.25s, transform 0.25s ease-out;
+  }
+
+  .lit :global(circle.near) {
+    fill: currentColor;
+    transform: scale(1.35);
   }
 
   .wrap {
