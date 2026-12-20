@@ -25,7 +25,7 @@
     "class": "founders",
     "role": "Product Manager",
     "company": "Capital One",
-    "degree": "BS Data Science '24",
+    "degree": "BS Computer Science '24",
     "photo": "../assets/people/EshaKaul.webp",
     "linkedin": "https://www.linkedin.com/in/esha-kaul/"
   },
@@ -35,7 +35,7 @@
     "class": "founders",
     "role": "Data Engineer",
     "company": "AT&T",
-    "degree": "BS Computer Science '24",
+    "degree": "BSI Information Analysis '24",
     "photo": "../assets/people/SebRoclore.webp",
     "linkedin": "https://www.linkedin.com/in/sebastian-roclore/"
   },
@@ -45,7 +45,7 @@
     "class": "founders",
     "role": "Software Engineer",
     "company": "Enova",
-    "degree": "BS Computer Science '24",
+    "degree": "BS Data Science '24",
     "photo": "../assets/people/PaulSmith.webp",
     "linkedin": "https://www.linkedin.com/in/paulhsmith/"
   },
@@ -75,7 +75,7 @@
     "class": "founding",
     "role": "Product Consultant",
     "company": "Capgemini",
-    "degree": "BS Computer Science '24",
+    "degree": "BS Cognitive Science '23",
     "photo": "../assets/people/IshaShinde.webp",
     "linkedin": "https://www.linkedin.com/in/ishashinde/"
   },
@@ -101,7 +101,7 @@
   },
   {
     "id": "anusha-tekmulla",
-    "name": "Anusha Tekmulla",
+    "name": "Anusha Tekumulla",
     "class": "founding",
     "role": "Software Engineer",
     "company": "Meta",
@@ -115,7 +115,7 @@
     "class": "founding",
     "role": "UX Designer",
     "company": "Google",
-    "degree": "BS Design '24",
+    "degree": "MEng Computer Science '24",
     "photo": "../assets/people/DaphneTsai.webp",
     "linkedin": "https://www.linkedin.com/in/dvtsai/"
   },
@@ -140,12 +140,129 @@
     "linkedin": "https://www.linkedin.com/in/zainab-iftikhar101/"
   },
   {
+    "id": "collin-mcmanus",
+    "name": "Collin McManus",
+    "class": "founding",
+    "role": "Account Manager",
+    "company": "Rohde & Schwarz",
+    "degree": "BSE Materials Science & Engineering '24",
+    "linkedin": "https://www.linkedin.com/in/collinmcmanus/"
+  },
+  {
+    "id": "shreya-vuriti",
+    "name": "Shreya Vuriti",
+    "class": "founding",
+    "role": "Software Engineer",
+    "company": "Ford",
+    "degree": "BS Computer Science '24",
+    "linkedin": "https://www.linkedin.com/in/shreya-vuriti/"
+  },
+  {
+    "id": "sam-hanson",
+    "name": "Sam Hanson",
+    "class": "founding",
+    "role": "",
+    "company": "",
+    "degree": "Computer Science '25",
+    "linkedin": "https://www.linkedin.com/in/hansonsa/"
+  },
+  {
+    "id": "trisha-chatterjee",
+    "name": "Trisha Chatterjee",
+    "class": "founding",
+    "role": "Supply Chain & Operations Consultant",
+    "company": "EY",
+    "degree": "BSE Industrial & Operations Engineering '24",
+    "linkedin": "https://www.linkedin.com/in/trisha-chatterjee/"
+  },
+  {
+    "id": "velyn-kwok",
+    "name": "Velyn Kwok",
+    "class": "founding",
+    "role": "Machine Learning Engineer",
+    "company": "PETRONAS Digital",
+    "degree": "Cognitive Science & Computer Science '24",
+    "linkedin": "https://www.linkedin.com/in/velynkwok/"
+  },
+  {
+    "id": "mollie-goetze",
+    "name": "Mollie Goetze",
+    "class": "founding",
+    "role": "Software Engineer",
+    "company": "Blackstone",
+    "degree": "BS Computer Science '24",
+    "linkedin": "https://www.linkedin.com/in/mollie-goetze-17b4161b0/"
+  },
+  {
+    "id": "charles-khayat",
+    "name": "Charles Khayat",
+    "class": "founding",
+    "role": "Process Engineer 1",
+    "company": "PCC Airfoils",
+    "degree": "Materials Science & Engineering, Astronomy '24",
+    "linkedin": "https://www.linkedin.com/in/charles-khayat-90924b22b/"
+  },
+  {
+    "id": "justin-sellers",
+    "name": "Justin Sellers",
+    "class": "founding",
+    "role": "Associate Consultant",
+    "company": "L.E.K. Consulting",
+    "degree": "Economics '24",
+    "linkedin": "https://www.linkedin.com/in/justinbsellers/"
+  },
+  {
+    "id": "anant-bajaj",
+    "name": "Anant Bajaj",
+    "class": "founding",
+    "role": "Co-Founder",
+    "company": "Clipt",
+    "degree": "BS Computer Science & Statistics '24",
+    "linkedin": "https://www.linkedin.com/in/anantbajaj/"
+  },
+  {
+    "id": "nicholas-dib",
+    "name": "Nicholas Dib",
+    "class": "founding",
+    "role": "Customer Development",
+    "company": "Analog Devices",
+    "degree": "BSE Robotics '24",
+    "linkedin": "https://www.linkedin.com/in/nicholas-dib/"
+  },
+  {
+    "id": "hannah-soderstrom",
+    "name": "Hannah Soderstrom",
+    "class": "founding",
+    "role": "Senior Associate Product Manager",
+    "company": "Capital One",
+    "degree": "BSE Computer Science '25",
+    "linkedin": "https://www.linkedin.com/in/hannah-soderstrom-220149a6/"
+  },
+  {
+    "id": "christian-pepe",
+    "name": "Christian Pepe",
+    "class": "founding",
+    "role": "Marine Engineer",
+    "company": "Rocket Lab",
+    "degree": "BSE Naval Architecture & Marine Engineering '24",
+    "linkedin": "https://www.linkedin.com/in/christianpepe/"
+  },
+  {
+    "id": "hannah-kovinsky",
+    "name": "Hannah Kovinsky",
+    "class": "founding",
+    "role": "Software Engineer",
+    "company": "Netflix",
+    "degree": "BS Computer Science '24",
+    "linkedin": "https://www.linkedin.com/in/hkovin/"
+  },
+  {
     "id": "kateri-darr",
     "name": "Kateri Darr",
     "class": "alpha",
     "role": "Software Engineer",
     "company": "Stryker",
-    "degree": "BSE Computer Science '25",
+    "degree": "BS Computer Science '25",
     "photo": "../assets/people/KateriDarr.webp",
     "linkedin": "https://www.linkedin.com/in/kateri-darr/"
   },
@@ -185,7 +302,7 @@
     "class": "alpha",
     "role": "UX Designer",
     "company": "Freelance",
-    "degree": "BS UX Design  '25",
+    "degree": "BSI UX Design '24",
     "photo": "../assets/people/AllyVern.webp",
     "linkedin": "https://www.linkedin.com/in/allyvern/"
   },
@@ -228,6 +345,150 @@
     "degree": "Computer Science '26",
     "photo": "../assets/people/AndrewKasper.webp",
     "linkedin": "https://www.linkedin.com/in/andrew-kasper-95b68423b/"
+  },
+  {
+    "id": "john-borin",
+    "name": "John Borin",
+    "class": "alpha",
+    "role": "Software Engineer",
+    "company": "Siemens Digital Industries Software",
+    "degree": "BSE Computer Engineering '25",
+    "linkedin": "https://www.linkedin.com/in/john-borin-033475215/"
+  },
+  {
+    "id": "keegan-kipke",
+    "name": "Keegan Kipke",
+    "class": "alpha",
+    "role": "Software Engineer",
+    "company": "GEICO",
+    "degree": "BS Computer Science '25",
+    "linkedin": "https://www.linkedin.com/in/keegan-kipke/"
+  },
+  {
+    "id": "shaurya-gunderia",
+    "name": "Shaurya Gunderia",
+    "class": "alpha",
+    "role": "Software Engineer in Test",
+    "company": "Nasdaq",
+    "degree": "Computer Science & Statistics '24",
+    "linkedin": "https://www.linkedin.com/in/shaurya-gunderia-58ab871b5/"
+  },
+  {
+    "id": "minali-kapadia",
+    "name": "Minali Kapadia",
+    "class": "alpha",
+    "role": "Founder",
+    "company": "SYNC'D",
+    "degree": "Computer Science & Biomedical Engineering '26",
+    "linkedin": "https://www.linkedin.com/in/minalikapadia/"
+  },
+  {
+    "id": "rohan-ghantasala",
+    "name": "Rohan Ghantasala",
+    "class": "alpha",
+    "role": "",
+    "company": "",
+    "degree": "BS Computer Science '24",
+    "linkedin": "https://www.linkedin.com/in/rohan-ghantasala-652264218/"
+  },
+  {
+    "id": "raghav-ramesh",
+    "name": "Raghav Ramesh",
+    "class": "alpha",
+    "role": "",
+    "company": "",
+    "degree": "Computer Science & Statistics '23",
+    "linkedin": "https://www.linkedin.com/in/raghav-ramesh-379863206/"
+  },
+  {
+    "id": "kiran-krishnan",
+    "name": "Kiran Krishnan",
+    "class": "alpha",
+    "role": "",
+    "company": "",
+    "degree": "BSI Information Analysis '24",
+    "linkedin": "https://www.linkedin.com/in/kiran-krishnan-7a4ba822a/"
+  },
+  {
+    "id": "james-chu",
+    "name": "James Chu",
+    "class": "alpha",
+    "role": "Member of Technical Staff",
+    "company": "OpenAI",
+    "degree": "BSE Computer Science '24",
+    "linkedin": "https://www.linkedin.com/in/jamesdchu/"
+  },
+  {
+    "id": "abigail-finn",
+    "name": "Abigail Finn",
+    "class": "alpha",
+    "role": "Business Analyst",
+    "company": "Detroit Tigers",
+    "degree": "BSI Information Analysis '24",
+    "linkedin": "https://www.linkedin.com/in/abigail-finn-0700aa173/"
+  },
+  {
+    "id": "tavanya-seth",
+    "name": "Tavanya Seth",
+    "class": "alpha",
+    "role": "Senior Analyst",
+    "company": "EY-Parthenon",
+    "degree": "Cognitive Science & Computer Science '24",
+    "linkedin": "https://www.linkedin.com/in/tavanya-seth-a13561202/"
+  },
+  {
+    "id": "aditi-locula",
+    "name": "Aditi Locula",
+    "class": "alpha",
+    "role": "",
+    "company": "",
+    "degree": "BSE Computer Science '26",
+    "linkedin": "https://www.linkedin.com/in/aditi-locula/"
+  },
+  {
+    "id": "naina-nagar",
+    "name": "Naina Nagar",
+    "class": "alpha",
+    "role": "Software Engineer",
+    "company": "Ally",
+    "degree": "BS Computer Science '26",
+    "linkedin": "https://www.linkedin.com/in/naina-nagar/"
+  },
+  {
+    "id": "nikitha-subramaniam",
+    "name": "Nikitha Subramaniam",
+    "class": "alpha",
+    "role": "Analyst",
+    "company": "BlackRock",
+    "degree": "BS Computer Science '25",
+    "linkedin": "https://www.linkedin.com/in/nikitha-subramaniam/"
+  },
+  {
+    "id": "jordan-chen",
+    "name": "Jordan Chen",
+    "class": "alpha",
+    "role": "Software Engineer",
+    "company": "Amazon",
+    "degree": "BSE Computer Science '25",
+    "linkedin": "https://www.linkedin.com/in/jordan-chen-5a8763141/"
+  },
+  {
+    "id": "priya-kalra",
+    "name": "Priya Kalra",
+    "class": "alpha",
+    "role": "Senior Analyst",
+    "company": "Goldman Sachs",
+    "degree": "BSE Industrial & Operations Engineering '25",
+    "linkedin": "https://www.linkedin.com/in/priya-kalra1/"
+  },
+  {
+    "id": "zoe-vickery",
+    "name": "Zoe Vickery",
+    "class": "alpha",
+    "role": "Private Wealth Analyst",
+    "company": "Brookfield",
+    "degree": "BSI Information Analysis '25",
+    "linkedin": "https://www.linkedin.com/in/zrvickery/"
   },
   {
     "id": "joe-fiorenzo",

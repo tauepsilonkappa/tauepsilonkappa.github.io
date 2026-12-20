@@ -26,7 +26,7 @@ const alumni = defineCollection({
       role: z.string(),
       company: z.string(),
       degree: z.string(),
-      photo: image(),
+      photo: image().optional(),
       linkedin: z.url().optional(),
     }),
 });
