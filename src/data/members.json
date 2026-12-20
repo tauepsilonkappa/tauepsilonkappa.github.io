@@ -90,15 +90,6 @@
     "linkedin": "https://www.linkedin.com/in/molly-rich-8ab403294?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=ios_app"
   },
   {
-    "id": "tim-smith",
-    "name": "Tim Smith",
-    "class": "gamma",
-    "major": "Computer Science",
-    "year": "Senior",
-    "photo": "../assets/people/TimSmith.webp",
-    "linkedin": "https://www.linkedin.com/in/timothy-smith-7366b3241/"
-  },
-  {
     "id": "anuj-arora",
     "name": "Anuj Arora",
     "class": "delta",

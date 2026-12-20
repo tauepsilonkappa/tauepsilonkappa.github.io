@@ -350,6 +350,16 @@
     "linkedin": "https://www.linkedin.com/in/kathrynpnichols/"
   },
   {
+    "id": "tim-smith",
+    "name": "Tim Smith",
+    "class": "gamma",
+    "role": "Software Development Engineer",
+    "company": "Bank of New York",
+    "degree": "BS Computer Science '26",
+    "photo": "../assets/people/TimSmith.webp",
+    "linkedin": "https://www.linkedin.com/in/timothy-smith-7366b3241/"
+  },
+  {
     "id": "zannah-baker",
     "name": "Zannah Baker",
     "class": "delta",
