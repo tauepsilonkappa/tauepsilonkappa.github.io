@@ -1,27 +1,553 @@
 ---
-import groupHouse from "../assets/tekPics/group-house-w25.webp";
-import rushees from "../assets/tekPics/rushees-f24.webp";
-import initiation from "../assets/W26RushPics/Initiation.webp";
-import Hero from "../components/Hero.astro";
+import "@fontsource/press-start-2p/400.css";
+import type { ImageMetadata } from "astro";
+import { Image } from "astro:assets";
+import bowser from "../assets/rush/bowser.webp";
+import donkeyKong from "../assets/rush/donkey-kong.webp";
+import kirby from "../assets/rush/kirby.webp";
+import link from "../assets/rush/link.webp";
+import flying from "../assets/rush/mario-flying.webp";
+import friends from "../assets/rush/peach-toad-luigi.webp";
+import pikachu from "../assets/rush/pikachu.webp";
+import yoshi from "../assets/rush/yoshi.webp";
+import Pixel from "../components/Pixel.astro";
 import Layout from "../layouts/Layout.astro";
+
+interface Event {
+  name: string;
+  text: string;
+  art: ImageMetadata;
+  /** For example "Tue, Jan 19". Leave it out to show "Date TBA". */
+  date?: string;
+}
+
+// The rush schedule, in order. Add a `date` to each event once it is set.
+const events: Event[] = [
+  { name: "Winterfest North", art: kirby, text: "Find our table on North Campus and say hi." },
+  { name: "Winterfest Central", art: pikachu, text: "Find our table on Central Campus and say hi." },
+  { name: "Info Session", art: link, text: "Learn what TEK is about and how rush works." },
+  { name: "DEI Panel", art: yoshi, text: "Hear from members about diversity, equity, and inclusion." },
+  { name: "Meet & Greet #1", art: friends, text: "Hang out with the brothers and get to know us." },
+  { name: "Meet & Greet #2", art: donkeyKong, text: "Another chance to hang out and ask us anything." },
+  { name: "Applications Due", art: bowser, text: "Face the final boss and submit your application." },
+];
+const datesSet = events.every(({ date }) => date);
+
+// Stepped hills, drawn as one path on a 160 by 30 grid.
+const hills = (height: (x: number) => number) =>
+  `M0 30${Array.from({ length: 80 }, (_, i) => `V${30 - Math.round(height(i * 2))}h2`).join("")}V30z`;
+const far = hills((x) => 15 + 6 * Math.sin(x / 11) + 4 * Math.sin(x / 5 + 2));
+const near = hills((x) => 8 + 4 * Math.sin(x / 15 + 2.4) + 1.5 * Math.sin(x / 6));
+
+// Left and top of each star, in percent.
+const stars = [[4, 12], [13, 20], [22, 8], [31, 20], [43, 10], [52, 26], [61, 7], [70, 18], [79, 9], [88, 28], [95, 14], [2, 54], [56, 48], [93, 50]];
 ---
 
-<Layout title="Rush">
-  <Hero
-    title="Rush TEK"
-    photos={[
-      { src: rushees, alt: "Members and rushees outside on campus", landscape: true },
-      { src: groupHouse, alt: "Members on a front porch", landscape: true },
-      { src: initiation, alt: "New members in front of the painted rock", landscape: true },
-    ]}
-  >
-    <p>
-      We welcome freshmen and sophomores from every major. Follow us on Instagram
-      for the next rush dates.
-    </p>
-    <div class="actions">
-      <a class="button solid" href="https://www.instagram.com/tekumich/">Follow @tekumich</a>
-      <a class="button" href="mailto:tauepsilonkappa@umich.edu">Ask a question</a>
-    </div>
-  </Hero>
+<Layout title="Rush" description="Rush Tau Epsilon Kappa at the University of Michigan. See the rush events and how to join.">
+  <div class="world">
+    <section class="sky">
+      <div aria-hidden="true">
+        {stars.map(([left, top]) => <i class="star" style={`left: ${left}%; top: ${top}%`} />)}
+      </div>
+      <div class="wrap">
+        <div class="copy">
+          <div class="title">
+            <h1>Rush<span class="sr"> TEK</span></h1>
+            <div class="blocks">
+              {["T", "E", "K"].map((letter) => (
+                <button type="button" aria-label={`Hit the ${letter} block for a coin`}>
+                  <Pixel name="coin" />
+                  <span>{letter}</span>
+                </button>
+              ))}
+            </div>
+          </div>
+          <p>
+            We welcome freshmen and sophomores from every major.
+            {!datesSet && " Follow us on Instagram to hear when the next rush dates are set."}
+          </p>
+          <div class="actions">
+            <a class="press red" href="https://www.instagram.com/tekumich/">Follow @tekumich</a>
+            <a class="press" href="mailto:tauepsilonkappa@umich.edu">Ask a question</a>
+          </div>
+        </div>
+        <Image class="hero-art" src={flying} alt="Raccoon Mario flying with one arm raised" width={440} densities={[1, 2]} loading="eager" />
+      </div>
+      <svg class="hills" viewBox="0 0 160 30" preserveAspectRatio="xMidYMax slice" shape-rendering="crispEdges" aria-hidden="true">
+        <path d={far} fill="#4a5cb0" />
+        <path d={near} fill="#eaf1ff" />
+      </svg>
+      <Pixel name="tree" class="tree one" />
+      <Pixel name="tree" class="tree two" />
+      <Pixel name="tree" class="tree three" />
+    </section>
+
+    <section class="map wrap" id="schedule">
+      <h2>Select a stage</h2>
+      <p class="note">
+        {datesSet
+          ? "Here is everything happening this rush."
+          : "These are the events to expect. Dates for next semester are not set yet."}
+      </p>
+      <ol>
+        {events.map(({ name, text, art, date }, i) => (
+          <li>
+            <div class="stand">
+              <Image src={art} alt="" width={220} densities={[1, 2]} />
+              <div class="ledge"></div>
+            </div>
+            <div class="info">
+              <p class="stage">{i === events.length - 1 ? "Final boss" : `Stage 1-${i + 1}`}</p>
+              <h3>{name}</h3>
+              <p class="text">{text}</p>
+              <p class="date">{date ?? "Date TBA"}</p>
+            </div>
+          </li>
+        ))}
+      </ol>
+    </section>
+    <div class="ground"></div>
+  </div>
 </Layout>
+
+<script>
+  for (const block of document.querySelectorAll<HTMLButtonElement>(".blocks button")) {
+    block.addEventListener("click", () => {
+      block.classList.remove("hit");
+      void block.offsetWidth; // restarts the animation
+      block.classList.add("hit");
+    });
+  }
+</script>
+
+<style>
+  .world {
+    --pixel: "Press Start 2P", monospace;
+    --black: #0d0d18;
+    --snow: #eaf1ff;
+    --brick:
+      conic-gradient(from 90deg at 4px 4px, #0000 90deg, #7c3316 0) 0 0 / 32px 32px,
+      conic-gradient(from 90deg at 4px 4px, #0000 90deg, #7c3316 0) 16px 16px / 32px 32px,
+      #c9673a;
+    background: var(--snow);
+    overflow: hidden;
+  }
+
+  .sr {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+
+  .sky {
+    position: relative;
+    display: grid;
+    min-height: min(780px, calc(100svh - var(--header)));
+    background: var(--navy);
+    color: var(--white);
+  }
+
+  .star {
+    position: absolute;
+    width: 6px;
+    height: 6px;
+    background: #c9d4ff;
+  }
+
+  .star:nth-child(3n) {
+    width: 4px;
+    height: 4px;
+    background: #ffe27a;
+  }
+
+  .sky .wrap {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    gap: 40px;
+    width: 100%;
+    padding-block: 56px 190px;
+  }
+
+  .title {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 16px 20px;
+    --size: clamp(2.5rem, 4.8vw, 4.5rem);
+  }
+
+  h1 {
+    color: var(--white);
+    font: 400 var(--size) / 1 var(--pixel);
+    text-shadow: 0.07em 0.07em 0 var(--black);
+    text-transform: uppercase;
+  }
+
+  .blocks {
+    display: flex;
+    gap: 4px;
+  }
+
+  .blocks button {
+    position: relative;
+    width: calc(var(--size) * 1.15);
+    aspect-ratio: 1;
+    padding: 0;
+    border: 0;
+    background: none;
+    cursor: pointer;
+  }
+
+  .blocks span {
+    position: relative;
+    display: grid;
+    place-items: center;
+    height: 100%;
+    padding: 0.12em 0 0 0.1em;
+    border: 4px solid var(--black);
+    background: #ffc400;
+    box-shadow: inset 4px 4px 0 #fff3a0, inset -4px -4px 0 #d97a00;
+    color: var(--navy);
+    font: calc(var(--size) * 0.6) / 1 var(--pixel);
+  }
+
+  .blocks button:hover span {
+    background: #ffd94d;
+  }
+
+  .blocks svg {
+    position: absolute;
+    inset: 10% 0 auto;
+    width: 70%;
+    margin-inline: auto;
+    opacity: 0;
+  }
+
+  .hit span {
+    animation: bump 0.22s ease-out;
+  }
+
+  .hit svg {
+    animation: coin 0.6s ease-out;
+  }
+
+  @keyframes bump {
+    50% {
+      transform: translateY(-14px);
+    }
+  }
+
+  @keyframes coin {
+    0%,
+    80% {
+      opacity: 1;
+    }
+    60% {
+      transform: translateY(-115%);
+    }
+    100% {
+      opacity: 0;
+      transform: translateY(-90%);
+    }
+  }
+
+  .copy p {
+    max-width: 29em;
+    margin-top: 28px;
+    font-size: clamp(1.125rem, 1.5vw, 1.3125rem);
+    text-wrap: pretty;
+  }
+
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    margin-top: 32px;
+  }
+
+  .press {
+    padding: 16px 18px 14px;
+    border: 4px solid var(--black);
+    background: var(--white);
+    box-shadow: 0 6px 0 var(--black);
+    color: var(--black);
+    font: 0.75rem/1.4 var(--pixel);
+    text-decoration: none;
+  }
+
+  .press.red {
+    background: #d90f27;
+    color: var(--white);
+  }
+
+  .press:hover {
+    box-shadow: 0 3px 0 var(--black);
+    transform: translateY(3px);
+  }
+
+  .sky :focus-visible {
+    outline-color: #ffe27a;
+  }
+
+  .hero-art {
+    width: clamp(240px, 28vw, 420px);
+  }
+
+  .hills {
+    position: absolute;
+    inset: auto 0 -1px;
+    width: 100%;
+    height: 240px;
+  }
+
+  .tree {
+    position: absolute;
+    z-index: 1;
+    width: 84px;
+  }
+
+  .tree.one {
+    bottom: 20px;
+    left: 3%;
+  }
+
+  .tree.two {
+    bottom: 4px;
+    left: calc(3% + 74px);
+    width: 56px;
+  }
+
+  .tree.three {
+    right: 4%;
+    bottom: 24px;
+    width: 98px;
+  }
+
+  /* Level map */
+
+  .map {
+    padding-block: clamp(40px, 5vw, 72px) clamp(72px, 8vw, 112px);
+  }
+
+  h2 {
+    font: 400 clamp(1.25rem, 2.8vw, 2.25rem) / 1.3 var(--pixel);
+    text-transform: uppercase;
+  }
+
+  .note {
+    margin-top: 16px;
+    font-size: 1.1875rem;
+  }
+
+  ol {
+    --stand: 220px; /* height of a character and its ledge */
+    --ledge: 180px;
+    --gap: 80px;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: var(--gap) 0;
+    margin: 48px 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  li {
+    position: relative;
+  }
+
+  /* The final boss gets twice the room. */
+  li:last-child {
+    grid-column: span 2;
+  }
+
+  /* The trail to the next stage in the same row */
+  li::before {
+    position: absolute;
+    top: calc(var(--stand) - 24px);
+    left: calc(var(--ledge) + 12px);
+    right: 12px;
+    border: 0 dashed #8d9bd3;
+    border-top-width: 6px;
+    content: "";
+  }
+
+  li:nth-child(4)::before,
+  li:last-child::before {
+    content: none;
+  }
+
+  .stand {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    align-items: center;
+    width: var(--ledge);
+    height: var(--stand);
+  }
+
+  .stand img {
+    width: 100%;
+    height: calc(var(--stand) - 40px);
+    margin-bottom: -5px;
+    object-fit: contain;
+    object-position: bottom;
+  }
+
+  li:last-child .stand {
+    width: min(100%, 300px);
+  }
+
+  li:last-child .stand img {
+    height: calc(var(--stand) + 10px);
+    margin-top: -50px;
+  }
+
+  .ledge,
+  .ground {
+    border: 4px solid var(--black);
+    background: linear-gradient(var(--white) 0 0) 0 0 / 100% 10px no-repeat, var(--brick);
+  }
+
+  .ledge {
+    flex: none;
+    width: 100%;
+    height: 40px;
+  }
+
+  .ground {
+    height: 56px;
+    border-width: 4px 0 0;
+  }
+
+  .info {
+    max-width: 320px;
+    padding: 18px 28px 0 0;
+  }
+
+  .stage {
+    color: #b3122a;
+    font: 0.75rem/1.5 var(--pixel);
+  }
+
+  h3 {
+    margin-top: 6px;
+    font-size: 1.375rem;
+  }
+
+  .text {
+    margin-top: 8px;
+    text-wrap: pretty;
+  }
+
+  .date {
+    display: inline-block;
+    margin-top: 14px;
+    padding: 10px 12px 8px;
+    background: var(--navy);
+    color: #ffe27a;
+    font: 0.75rem/1.3 var(--pixel);
+  }
+
+  @media (max-width: 1100px) {
+    ol {
+      grid-template-columns: 1fr 1fr;
+    }
+
+    li:nth-child(even)::before {
+      content: none;
+    }
+  }
+
+  @media (max-width: 760px) {
+    .sky .wrap {
+      grid-template-columns: 1fr;
+      gap: 28px;
+      padding-block: 64px 130px;
+    }
+
+    /* Only the stars above the title */
+    .star {
+      margin-top: -32px;
+    }
+
+    .star:not(:nth-child(3), :nth-child(5), :nth-child(7), :nth-child(9)) {
+      display: none;
+    }
+
+    .hero-art {
+      width: 230px;
+      margin-inline: auto;
+    }
+
+    .hills {
+      height: 150px;
+    }
+
+    .tree.one {
+      width: 60px;
+    }
+
+    .tree.two {
+      display: none;
+    }
+
+    .tree.three {
+      width: 70px;
+    }
+
+    ol {
+      --ledge: 104px;
+      --stand: 132px;
+      --gap: 44px;
+      grid-template-columns: 1fr;
+      margin-top: 36px;
+    }
+
+    li,
+    li:nth-child(n) {
+      display: flex;
+      grid-area: auto;
+      gap: 18px;
+    }
+
+    li:nth-child(n):not(:last-child)::before {
+      top: calc(var(--stand) + 10px);
+      right: auto;
+      bottom: calc(-1 * var(--gap) + 4px);
+      left: calc(var(--ledge) / 2 - 3px);
+      border-width: 0 0 0 6px;
+      content: "";
+    }
+
+    .stand {
+      flex: none;
+    }
+
+    .stand img,
+    li:last-child .stand img {
+      height: calc(var(--stand) - 28px);
+      margin-top: 0;
+    }
+
+    li:last-child .stand {
+      width: var(--ledge);
+    }
+
+    h3 {
+      font-size: 1.1875rem;
+    }
+
+    .ledge {
+      height: 28px;
+    }
+
+    .info {
+      padding: 8px 0 0;
+    }
+  }
+</style>
