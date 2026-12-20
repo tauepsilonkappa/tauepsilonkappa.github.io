@@ -7,7 +7,8 @@ interface Props {
   title: string;
   /** Small line above the title. */
   intro?: string;
-  photos: { src: ImageMetadata; alt: string }[];
+  /** `landscape` keeps a wide photo's full width instead of cropping it nearly square. */
+  photos: { src: ImageMetadata; alt: string; landscape?: boolean }[];
 }
 
 const { title, intro, photos } = Astro.props;
@@ -33,9 +34,9 @@ const { title, intro, photos } = Astro.props;
     </div>
     <div class="photos">
       {
-        photos.map(({ src, alt }) => (
+        photos.map(({ src, alt, landscape }) => (
           <div class="polaroid">
-            <Image src={src} alt={alt} width={320} height={300} densities={[1, 2]} fit="cover" loading="eager" />
+            <Image src={src} alt={alt} width={320} height={landscape ? 213 : 300} densities={[1, 2]} fit="cover" loading="eager" />
           </div>
         ))
       }

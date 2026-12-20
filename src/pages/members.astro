@@ -1,6 +1,6 @@
 ---
 import { getCollection } from "astro:content";
-import groupPic from "../assets/tekPics/GroupPic.webp";
+import sixMembers from "../assets/photoCarousel/DSC05096.webp";
 import retreat from "../assets/tekPics/retreat-w25.webp";
 import initiation from "../assets/W26RushPics/Initiation.webp";
 import Hero from "../components/Hero.astro";
@@ -70,7 +70,7 @@ const groups = [
     title="Our members"
     photos={[
       { src: retreat, alt: "Chapter retreat among the pines" },
-      { src: groupPic, alt: "The chapter in business attire" },
+      { src: sixMembers, alt: "Six members in business attire", landscape: true },
       { src: initiation, alt: "New members in front of the painted rock" },
     ]}
   >

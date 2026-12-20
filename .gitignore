@@ -21,3 +21,4 @@ __pycache__/
 # Original headshots, before cropping and converting to .webp
 *.ARW
 src/assets/people/IMG_*
+src/assets/photoCarousel/*.JPEG

@@ -7,12 +7,15 @@ interface Props {
 }
 
 const { rows } = Astro.props;
+
+/** Keeps the speed the same however many photos a row has. */
+const SECONDS_PER_PHOTO = 8.5;
 ---
 
 <section class="banner" aria-label="Photos of TEK members">
   {
     rows.map((row) => (
-      <div class="row">
+      <div class="row" style={`animation-duration: ${row.length * SECONDS_PER_PHOTO}s`}>
         {/* The second copy makes the loop seamless. */}
         {[false, true].map((copy) => (
           <ul aria-hidden={copy ? "true" : undefined}>
