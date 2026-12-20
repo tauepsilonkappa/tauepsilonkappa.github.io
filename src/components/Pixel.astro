@@ -1,0 +1,32 @@
+---
+import { palette, sprites, type Sprite } from "../data/sprites";
+
+interface Props {
+  name: Sprite;
+  class?: string;
+}
+
+// `rest` carries the page's style scope, so the page can size the sprite.
+const { name, class: className, ...rest } = Astro.props;
+const rows = sprites[name];
+
+// One rectangle per run of the same color.
+const runs = rows.flatMap((row, y) =>
+  [...row.matchAll(/([^.])\1*/g)].map(({ 0: run, 1: color, index }) => ({
+    x: index,
+    y,
+    width: run.length,
+    fill: palette[color],
+  })),
+);
+---
+
+<svg
+  class={className}
+  viewBox={`0 0 ${rows[0].length} ${rows.length}`}
+  shape-rendering="crispEdges"
+  aria-hidden="true"
+  {...rest}
+>
+  {runs.map((run) => <rect {...run} height="1" />)}
+</svg>

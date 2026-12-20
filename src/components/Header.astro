@@ -1,0 +1,115 @@
+---
+import { Image } from "astro:assets";
+import logo from "../assets/tekPics/tekNavy.png";
+
+const links = [
+  { href: "/", label: "Home" },
+  { href: "/members/", label: "Members" },
+  { href: "/alumni/", label: "Alumni" },
+  { href: "/rush/", label: "Rush" },
+];
+const path = Astro.url.pathname.replace(/\/?$/, "/");
+---
+
+<header>
+  <a class="logo" href="/">
+    <Image src={logo} alt="Tau Epsilon Kappa home" height={40} densities={[1, 2]} loading="eager" />
+  </a>
+  <button type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+  <nav id="site-nav" aria-label="Main">
+    {
+      links.map(({ href, label }) => (
+        <a href={href} aria-current={path === href ? "page" : undefined}>
+          {label}
+        </a>
+      ))
+    }
+  </nav>
+</header>
+
+<script>
+  const button = document.querySelector<HTMLButtonElement>("header button")!;
+  button.addEventListener("click", () => {
+    const open = button.getAttribute("aria-expanded") === "true";
+    button.setAttribute("aria-expanded", String(!open));
+  });
+</script>
+
+<style>
+  header {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: var(--header);
+    padding-inline: var(--gutter);
+    background: var(--white);
+  }
+
+  .logo img {
+    width: auto;
+    height: 40px;
+  }
+
+  nav {
+    display: flex;
+    gap: 8px;
+  }
+
+  nav a {
+    padding: 6px 18px;
+    border: 1px solid transparent;
+    border-radius: 999px;
+    color: var(--ink);
+    font-weight: 500;
+    text-decoration: none;
+  }
+
+  nav a:hover {
+    background: var(--tint);
+  }
+
+  nav a[aria-current] {
+    border-color: var(--line);
+    background: var(--tint);
+    color: var(--navy);
+  }
+
+  button {
+    display: none;
+    padding: 8px 20px;
+    border: 1.5px solid var(--navy);
+    border-radius: 999px;
+    background: none;
+    color: var(--navy);
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  @media (max-width: 760px) {
+    button {
+      display: block;
+    }
+
+    nav {
+      position: absolute;
+      inset: 100% 0 auto;
+      display: none;
+      flex-direction: column;
+      padding: 8px var(--gutter) 24px;
+      background: var(--white);
+      box-shadow: 0 16px 24px rgb(28 36 80 / 10%);
+    }
+
+    nav a {
+      padding-block: 12px;
+    }
+
+    button[aria-expanded="true"] + nav {
+      display: flex;
+    }
+  }
+</style>

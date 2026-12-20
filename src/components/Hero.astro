@@ -1,0 +1,285 @@
+---
+import type { ImageMetadata } from "astro";
+import { Image } from "astro:assets";
+import Circuit from "./Circuit.astro";
+
+interface Props {
+  title: string;
+  /** Small line above the title. */
+  intro?: string;
+  /** `landscape` keeps a wide photo's full width instead of cropping it nearly square. */
+  photos: { src: ImageMetadata; alt: string; landscape?: boolean }[];
+}
+
+const { title, intro, photos } = Astro.props;
+---
+
+<section class="hero">
+  <div class="art" aria-hidden="true">
+    <span class="orb two"></span>
+    <span class="orb three"></span>
+    <div class="trace left"><Circuit /></div>
+    <div class="trace right"><Circuit /></div>
+    {/* A darker copy of the circuit, revealed only around the mouse. */}
+    <div class="lit">
+      <div class="trace left"><Circuit /></div>
+      <div class="trace right"><Circuit /></div>
+    </div>
+  </div>
+  <div class="wrap">
+    <div class="copy">
+      {intro && <p class="intro">{intro}</p>}
+      <h1>{title}</h1>
+      <slot />
+    </div>
+    <div class="photos">
+      {
+        photos.map(({ src, alt, landscape }) => (
+          <div class:list={["polaroid", { landscape }]}>
+            <Image src={src} alt={alt} width={320} height={landscape ? 213 : 300} densities={[1, 2]} fit="cover" loading="eager" />
+          </div>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<script>
+  const hero = document.querySelector<HTMLElement>(".hero");
+  const lit = hero?.querySelector<HTMLElement>(".lit");
+  if (hero && lit && matchMedia("(hover: hover) and (prefers-reduced-motion: no-preference)").matches) {
+    const REACH = 70; // px from the mouse at which a circle fills in
+    const nodes = [...lit.querySelectorAll("circle")];
+    let x = 0;
+    let y = 0;
+    let frame = 0;
+
+    const draw = () => {
+      frame = 0;
+      const box = lit.getBoundingClientRect();
+      lit.style.setProperty("--x", `${x - box.left}px`);
+      lit.style.setProperty("--y", `${y - box.top}px`);
+      const centers = nodes.map((node) => {
+        const { left, top, width, height } = node.getBoundingClientRect();
+        return [left + width / 2, top + height / 2];
+      });
+      nodes.forEach((node, i) => {
+        node.classList.toggle("near", Math.hypot(centers[i][0] - x, centers[i][1] - y) < REACH);
+      });
+    };
+
+    hero.addEventListener("pointermove", (event) => {
+      // `data-busy` is set while the homepage types its tagline: the first glow can stall the screen.
+      if (event.pointerType !== "mouse" || hero.dataset.busy !== undefined) return;
+      x = event.clientX;
+      y = event.clientY;
+      lit.classList.add("on");
+      frame ||= requestAnimationFrame(draw);
+    });
+    hero.addEventListener("pointerleave", () => {
+      cancelAnimationFrame(frame);
+      frame = 0;
+      lit.classList.remove("on");
+      for (const node of nodes) node.classList.remove("near");
+    });
+  }
+</script>
+
+<style>
+  .hero {
+    position: relative;
+    display: grid;
+    align-items: center;
+    min-height: calc(100svh - var(--header));
+    padding-block: 48px;
+    overflow: hidden;
+    isolation: isolate;
+  }
+
+  .art {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    mask-image: linear-gradient(transparent, #000 8%, #000 75%, transparent);
+  }
+
+  .orb {
+    position: absolute;
+    border-radius: 50%;
+    background: linear-gradient(200deg, rgb(41 55 134 / 3%) 25%, rgb(41 55 134 / 24%));
+    filter: blur(10px);
+  }
+
+  .two {
+    bottom: -22%;
+    left: -8%;
+    width: 460px;
+    height: 460px;
+  }
+
+  .three {
+    right: 2%;
+    bottom: -16%;
+    width: 400px;
+    height: 400px;
+  }
+
+  .trace {
+    position: absolute;
+    top: 0;
+    height: 100%;
+    color: rgb(41 55 134 / 15%);
+  }
+
+  .trace :global(svg) {
+    display: block;
+    height: 100%;
+  }
+
+  .left {
+    left: 0;
+  }
+
+  .right {
+    right: 0;
+    transform: scaleX(-1);
+  }
+
+  .lit {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    transition: opacity 0.4s;
+    mask-image: radial-gradient(circle 240px at var(--x, 50%) var(--y, 50%), #000 15%, transparent);
+  }
+
+  .lit.on {
+    opacity: 1;
+  }
+
+  .lit .trace {
+    color: rgb(41 55 134 / 60%);
+  }
+
+  .lit :global(circle) {
+    fill: transparent;
+    transform-box: fill-box;
+    transform-origin: center;
+    transition: fill 0.25s, transform 0.25s ease-out;
+  }
+
+  .lit :global(circle.near) {
+    fill: currentColor;
+    transform: scale(1.35);
+  }
+
+  .wrap {
+    display: grid;
+    grid-template-columns: 1.1fr 1fr;
+    align-items: center;
+    gap: 48px;
+    width: 100%;
+  }
+
+  h1 {
+    font-size: clamp(2.25rem, 4.7vw, 4.25rem);
+  }
+
+  .copy :global(p) {
+    max-width: 34em;
+    margin-top: 24px;
+    font-size: clamp(1.125rem, 1.5vw, 1.3125rem);
+  }
+
+  .copy .intro {
+    margin: 0 0 8px;
+    color: var(--navy);
+    font-size: clamp(1.25rem, 2vw, 1.75rem);
+    font-weight: 500;
+  }
+
+  .copy :global(.actions) {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 32px;
+  }
+
+  .copy :global(.button:not(.solid):not(:hover)) {
+    background: var(--white);
+  }
+
+  .photos {
+    position: relative;
+    width: 100%;
+    max-width: 540px;
+    aspect-ratio: 1;
+    margin-inline: auto;
+  }
+
+  .polaroid {
+    position: absolute;
+    width: 50%;
+    padding: 2.2% 2.2% 9%;
+    background: var(--white);
+    box-shadow: var(--shadow);
+  }
+
+  /* Small photos load uncropped on high-resolution screens, so the shape is set here. */
+  .polaroid img {
+    width: 100%;
+    aspect-ratio: 16 / 15;
+    object-fit: cover;
+  }
+
+  .landscape img {
+    aspect-ratio: 3 / 2;
+  }
+
+  .polaroid:nth-child(1) {
+    top: 5%;
+    left: 0;
+    transform: rotate(-5deg);
+  }
+
+  .polaroid:nth-child(2) {
+    top: 0;
+    right: 0;
+    transform: rotate(4deg);
+  }
+
+  .polaroid:nth-child(3) {
+    bottom: 0;
+    left: 25%;
+    transform: rotate(-2deg);
+  }
+
+  /* Two landscape photos on top are shorter, so move the third up to overlap them. */
+  .landscape + .landscape + .polaroid {
+    top: 38%;
+    bottom: auto;
+  }
+
+  /* Three landscape photos need less height. */
+  .photos:has(.landscape + .landscape + .landscape) {
+    aspect-ratio: 5 / 4;
+  }
+
+  .landscape + .landscape + .landscape {
+    top: 47.5%;
+  }
+
+  @media (max-width: 860px) {
+    .wrap {
+      grid-template-columns: 1fr;
+    }
+
+    .photos {
+      max-width: 380px;
+    }
+
+    .trace {
+      color: rgb(41 55 134 / 8%);
+    }
+  }
+</style>

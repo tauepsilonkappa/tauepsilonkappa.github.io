@@ -1,0 +1,49 @@
+---
+import icon from "../assets/tekPics/Icon.png";
+import Footer from "../components/Footer.astro";
+import Header from "../components/Header.astro";
+import "../styles/global.css";
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const {
+  title,
+  description = "Tau Epsilon Kappa is a co-ed professional technology fraternity at the University of Michigan.",
+} = Astro.props;
+const fullTitle = title ? `${title} | Tau Epsilon Kappa` : "Tau Epsilon Kappa";
+const url = new URL(Astro.url.pathname, Astro.site);
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={url} />
+    <!-- The preview shown when a link to the site is shared. -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Tau Epsilon Kappa" />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={url} />
+    <meta property="og:image" content={new URL("/preview.jpg", Astro.site)} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="A member in a Tau Epsilon Kappa hoodie looking out at the water" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" type="image/png" href={icon.src} />
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to main content</a>
+    <Header />
+    <main id="main">
+      <slot />
+    </main>
+    <Footer />
+  </body>
+</html>

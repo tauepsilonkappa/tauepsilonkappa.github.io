@@ -1,0 +1,54 @@
+---
+import { getCollection } from "astro:content";
+import alphaClass from "../assets/tekPics/alphaClass.webp";
+import foundingClass from "../assets/tekPics/foundingClass.webp";
+import seniors from "../assets/tekPics/Senior2025.webp";
+import Hero from "../components/Hero.astro";
+import Roster from "../components/Roster.astro";
+import Layout from "../layouts/Layout.astro";
+
+const titles = {
+  founders: "Founders",
+  founding: "Founding Class",
+  alpha: "Alpha",
+  beta: "Beta",
+  gamma: "Gamma",
+  delta: "Delta",
+  zeta: "Zeta",
+  eta: "Eta",
+};
+
+const alumni = (await getCollection("alumni")).sort((a, b) =>
+  a.data.name.localeCompare(b.data.name),
+);
+const groups = Object.entries(titles).map(([id, title]) => ({
+  id,
+  title,
+  people: alumni
+    .filter((a) => a.data.class === id)
+    .map(({ data }) => {
+      const work = [data.role, data.company].filter(Boolean);
+      return {
+        name: data.name,
+        photo: data.photo,
+        lines: work.length ? work : [data.degree],
+        details: [...work, data.degree, title].filter(Boolean),
+        linkedin: data.linkedin,
+      };
+    }),
+}));
+---
+
+<Layout title="Alumni" description="Meet the alumni of Tau Epsilon Kappa at the University of Michigan.">
+  <Hero
+    title="Our alumni"
+    photos={[
+      { src: foundingClass, alt: "The founding class on a staircase" },
+      { src: alphaClass, alt: "Alpha Class on a staircase" },
+      { src: seniors, alt: "Graduating seniors in caps and gowns" },
+    ]}
+  >
+    <p>Alumni of our fraternity are esteemed within our organization and were an integral part of many members' college journeys. They serve as career advocates, advice-givers, and, above all, are our close friends.</p>
+  </Hero>
+  <Roster groups={groups} />
+</Layout>

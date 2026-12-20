@@ -7,6 +7,7 @@
 # Node
 node_modules/
 dist/
+.astro/
 .env
 .env.*
 !.env.example
@@ -16,3 +17,8 @@ static/media/_sources/
 # Playwright MCP session output
 .playwright-mcp/
 __pycache__/
+
+# Original headshots, before cropping and converting to .webp
+*.ARW
+src/assets/people/IMG_*
+src/assets/photoCarousel/*.JPEG

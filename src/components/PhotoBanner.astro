@@ -1,0 +1,85 @@
+---
+import type { ImageMetadata } from "astro";
+import { Image } from "astro:assets";
+
+interface Props {
+  rows: { src: ImageMetadata; alt: string }[][];
+}
+
+const { rows } = Astro.props;
+
+/** Keeps the speed the same however many photos a row has. */
+const SECONDS_PER_PHOTO = 8.5;
+---
+
+<section class="banner" aria-label="Photos of TEK members">
+  {
+    rows.map((row) => (
+      <div class="row" style={`animation-duration: ${row.length * SECONDS_PER_PHOTO}s`}>
+        {/* The second copy makes the loop seamless. */}
+        {[false, true].map((copy) => (
+          <ul aria-hidden={copy ? "true" : undefined}>
+            {row.map(({ src, alt }) => (
+              <li>
+                <Image src={src} alt={copy ? "" : alt} width={360} height={250} densities={[1, 2]} fit="cover" loading="eager" />
+              </li>
+            ))}
+          </ul>
+        ))}
+      </div>
+    ))
+  }
+</section>
+
+<style>
+  .banner {
+    overflow: hidden;
+  }
+
+  .row {
+    display: flex;
+    width: max-content;
+    margin-bottom: 20px;
+    animation: slide 60s linear infinite;
+  }
+
+  .row:nth-child(even) {
+    animation-direction: reverse;
+  }
+
+  ul {
+    display: flex;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  li {
+    padding-right: 20px;
+  }
+
+  img {
+    width: clamp(210px, 22vw, 310px);
+    border-radius: 20px;
+    max-width: none;
+    aspect-ratio: 36 / 25;
+    object-fit: cover;
+  }
+
+  @keyframes slide {
+    to {
+      transform: translateX(-50%);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .row {
+      width: auto;
+      overflow-x: auto;
+    }
+
+    ul[aria-hidden] {
+      display: none;
+    }
+  }
+</style>

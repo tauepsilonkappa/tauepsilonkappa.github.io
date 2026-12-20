@@ -1,0 +1,354 @@
+---
+import beach from "../assets/photoCarousel/20261114_132133_CA1BF5.webp";
+import business from "../assets/photoCarousel/DSC04974-centered.webp";
+import hoodie from "../assets/photoCarousel/20260328_101755_C714E7.webp";
+import bance from "../assets/photoCarousel/Bance.webp";
+import couch from "../assets/photoCarousel/IMG_0495-cropped.webp";
+import bidNight from "../assets/photoCarousel/bidNight3.webp";
+import bigLittle from "../assets/photoCarousel/BigLittle.webp";
+import cabin from "../assets/photoCarousel/20260329_120505_CC402D.webp";
+import dinner from "../assets/photoCarousel/20250926_125035_CC1C4F.webp";
+import flannels from "../assets/photoCarousel/20261024_105719_C4E19B.webp";
+import flexing from "../assets/photoCarousel/20261114_112045_C6EEC8.webp";
+import formal from "../assets/photoCarousel/tek9.webp";
+import foundingClass from "../assets/photoCarousel/foundingClass.webp";
+import googleHq from "../assets/photoCarousel/google-hq-w25-zoomed.webp";
+import groupHouse from "../assets/photoCarousel/group-house-w25.webp";
+import groupPic from "../assets/photoCarousel/GroupPic.webp";
+import initiation from "../assets/photoCarousel/Initiation.webp";
+import kitchen from "../assets/photoCarousel/Retreat.webp";
+import lake from "../assets/photoCarousel/20251108_162810_CA8BB8-zoomed.webp";
+import nightOut from "../assets/photoCarousel/20261023_000330_CDABCC-cropped.webp";
+import pyramid from "../assets/photoCarousel/20260411_203729_CD3C83.webp";
+import retreat from "../assets/photoCarousel/retreat-w25.webp";
+import rock from "../assets/photoCarousel/20250419_114624_CDDF79.webp";
+import soccer from "../assets/photoCarousel/Soccer.webp";
+import soccerFans from "../assets/photoCarousel/20261110_195637_C1E0F1.webp";
+import staircase from "../assets/photoCarousel/DSC05466.webp";
+import sunset from "../assets/photoCarousel/20250406_101130_C87090.webp";
+import CircuitButton from "../components/CircuitButton.astro";
+import Hero from "../components/Hero.astro";
+import Network from "../components/Network.astro";
+import PhotoBanner from "../components/PhotoBanner.astro";
+import Layout from "../layouts/Layout.astro";
+
+// Typed out in turn under the title. With reduced motion, only the first one shows.
+const taglines = [
+  "Premier co-ed professional technology fraternity at the University of Michigan",
+  "Founded at the University of Michigan in 2022",
+  "Affiliated with the University of Michigan's School of Information",
+];
+
+const rows = [
+  [
+    { src: groupPic, alt: "The chapter in business attire" },
+    { src: soccer, alt: "Intramural soccer team in maize shirts" },
+    { src: sunset, alt: "Members outside at sunset" },
+    { src: googleHq, alt: "Members visiting a Google office" },
+    { src: bance, alt: "Members dressed in denim and cowboy hats" },
+    { src: lake, alt: "Five members by a lake at dusk" },
+    { src: staircase, alt: "Members in business attire on a staircase" },
+    { src: cabin, alt: "Members together in a cabin" },
+    { src: pyramid, alt: "Members stacked in a human pyramid" },
+    { src: dinner, alt: "Members around a long restaurant table" },
+    { src: kitchen, alt: "Members together in a cabin kitchen" },
+    { src: bidNight, alt: "Members celebrating bid night" },
+  ],
+  [
+    { src: retreat, alt: "Chapter retreat among the pines" },
+    { src: couch, alt: "Members gathered on a couch under string lights" },
+    { src: foundingClass, alt: "The founding class on a staircase" },
+    { src: nightOut, alt: "Members outside at night" },
+    { src: rock, alt: "Members around the painted rock in spring" },
+    { src: formal, alt: "Members dressed up under string lights" },
+    { src: groupHouse, alt: "Members on a front porch" },
+    { src: soccerFans, alt: "Members holding signs at a soccer game" },
+    { src: flannels, alt: "Members in flannel and denim in a barn" },
+    { src: initiation, alt: "New members in front of the painted rock" },
+    { src: bigLittle, alt: "Members in wigs and a witch hat" },
+    { src: flexing, alt: "Members posing in a wood-paneled cabin" },
+  ],
+];
+
+// `icon` holds the SVG paths for a 24 by 24 line icon.
+const values = [
+  {
+    title: "Integrity",
+    icon: ["M12 3l7.5 2.8v5.4c0 4.6-3 8.1-7.5 9.8-4.5-1.7-7.5-5.2-7.5-9.8V5.8z", "M8.7 12l2.3 2.3 4.4-4.6"],
+    text: "Our fraternity is comprised of students who are truly committed to upholding their morals and values. At Tau Epsilon Kappa, we believe that honesty and accountability are incredibly important. We aim to reflect well not only on our own characters, but on the character of our fraternity as a whole.",
+  },
+  {
+    title: "Diversity, equity, and inclusion",
+    icon: ["M9.5 8a2.5 2.5 0 1 0 5 0a2.5 2.5 0 1 0-5 0", "M7 19v-1.5a5 5 0 0 1 10 0V19", "M3.2 10.5a1.8 1.8 0 1 0 3.6 0a1.8 1.8 0 1 0-3.6 0", "M17.2 10.5a1.8 1.8 0 1 0 3.6 0a1.8 1.8 0 1 0-3.6 0", "M1.5 18v-.7a3.5 3.5 0 0 1 3.7-3.5", "M22.5 18v-.7a3.5 3.5 0 0 0-3.7-3.5"],
+    text: "At Tau Epsilon Kappa, we know a diverse, equitable, and inclusive environment is a more innovative and successful one. We embrace diversity among all backgrounds, perspectives, and cultures. We hope to change the social and cultural aspects of the technology industry for the better.",
+  },
+  {
+    title: "Excellence",
+    icon: ["M12 3l2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 16.7l-5.4 3 1.1-6.1-4.5-4.2 6.1-.8z"],
+    text: "At Tau Epsilon Kappa, we strive for excellence in all aspects of life. Not only are our brothers hard-working, dedicated students, but they are also leaders and role models who choose to make a difference in areas they care about. We value commitment from all our brothers to be their best selves.",
+  },
+];
+---
+
+<Layout>
+  <Hero
+    intro="Welcome to"
+    title="TAU EPSILON KAPPA"
+    photos={[
+      { src: business, alt: "Ten members in business attire", landscape: true },
+      { src: beach, alt: "Three members striking a pose on a beach", landscape: true },
+      { src: hoodie, alt: "A member in a Tau Epsilon Kappa hoodie looking out at the water" },
+    ]}
+  >
+    <p class="tagline">{taglines[0]}</p>
+    {/* Types and deletes each tagline in turn. Inline, so the full text never flashes first. */}
+    <script is:inline define:vars={{ taglines }}>
+      (() => {
+        if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+        // Speeds are ms per letter; a whole number of screen frames keeps them even.
+        const TYPE = 1000 / 30;
+        const DELETE = 1000 / 60;
+        const HOLD = 3000; // ms a finished sentence stays
+        const GAP = 400; // ms before the next one starts
+        const MAX_WAIT = 2500; // ms to wait for a slow page before starting
+
+        const line = document.querySelector(".tagline");
+        const hero = line.closest(".hero");
+        hero.dataset.busy = ""; // holds back the mouse glow; see Hero.astro
+
+        // Screen readers get every sentence at once. On screen, the sentences are
+        // stacked with hidden letters, which reserves room for the longest one.
+        line.innerHTML = '<span class="full"></span><span class="letters" aria-hidden="true"><i class="caret"></i></span>';
+        const [full, letters, caret] = line.querySelectorAll(".full, .letters, .caret");
+        full.textContent = `${taglines.join(". ")}.`;
+        const rows = taglines.map((text) => {
+          const row = document.createElement("span");
+          row.className = "row";
+          for (const char of text) {
+            const letter = char === " " ? char : document.createElement("span");
+            if (char !== " ") letter.textContent = char;
+            row.append(letter);
+          }
+          letters.append(row);
+          return row;
+        });
+
+        // Where the cursor sits after a letter, or before the first one.
+        const after = (spans, i) => {
+          const span = spans[Math.max(i, 0)];
+          return `translate(${span.offsetLeft + (i < 0 ? 0 : span.offsetWidth)}px, ${span.offsetTop}px)`;
+        };
+
+        // These animations run outside the page's main thread, so other scripts
+        // and browser extensions can't freeze them halfway.
+        const animate = async (row, typing) => {
+          const spans = [...row.children];
+          const count = spans.length;
+          const timing = { duration: count * (typing ? TYPE : DELETE), fill: "both" };
+          const [from, to] = typing ? [0, 1] : [1, 0];
+          const running = spans.map((span, i) => {
+            const offset = (typing ? i : count - 1 - i) / count;
+            return span.animate([{ opacity: from }, { opacity: from, offset }, { opacity: to, offset }, { opacity: to }], timing);
+          });
+          const stops = spans.map((_, i) => ({
+            transform: after(spans, typing ? i : count - 2 - i),
+            offset: i / count,
+            easing: "step-end",
+          }));
+          running.push(caret.animate([...stops, { ...stops.at(-1), offset: 1 }], timing));
+          letters.classList.remove("waiting");
+          await running.at(-1).finished;
+
+          row.classList.toggle("shown", typing);
+          caret.style.transform = stops.at(-1).transform;
+          for (const animation of running) animation.cancel();
+          letters.classList.add("waiting");
+        };
+
+        addEventListener("resize", () => {
+          const row = letters.querySelector(".shown");
+          if (row) caret.style.transform = after([...row.children], row.children.length - 1);
+        });
+
+        const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+        const run = async () => {
+          for (let i = 0; ; i = (i + 1) % rows.length) {
+            await wait(GAP);
+            await animate(rows[i], true);
+            delete hero.dataset.busy;
+            await wait(HOLD);
+            await animate(rows[i], false);
+          }
+        };
+
+        // Loading and drawing the photos can stall the screen, so let that finish first.
+        const loaded = new Promise((resolve) => addEventListener("load", resolve, { once: true }));
+        const ready = loaded.then(() =>
+          Promise.allSettled([document.fonts.ready, ...[...document.querySelectorAll(".hero img")].map((img) => img.decode())]),
+        );
+        Promise.race([ready, wait(MAX_WAIT)]).then(run);
+      })();
+    </script>
+    <div class="actions">
+      <CircuitButton href="/rush/">Rush TEK</CircuitButton>
+    </div>
+  </Hero>
+
+  <section class="section wrap about">
+    <h2>A community of driven, like-minded students</h2>
+    <div>
+      <p>
+        Tau Epsilon Kappa is a co-ed professional technology fraternity committed to professional and technical development as well as the advancement of social and academic excellence among the fraternity brothers. Our founders created Tau Epsilon Kappa to be a community of like-minded, hard-working students, all looking to better themselves professionally and academically and to form long-lasting friendships.
+      </p>
+      <p>
+        We strive to provide opportunities for our members to explore their technical interests and further their relationships in both a social and professional environment. Tau Epsilon Kappa fosters members who are passionate to cultivate their skills to help better the community, as well as encourage a diverse, inclusive, and equal community.
+      </p>
+    </div>
+  </section>
+
+  <PhotoBanner rows={rows} />
+
+  <section class="section stand">
+    <div class="wrap">
+      <h2>Our Values</h2>
+      <div class="values" data-reveal="120">
+        {
+          values.map(({ title, text, icon }) => (
+            <div class="panel">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                {icon.map((d) => <path d={d} />)}
+              </svg>
+              <h3>{title}</h3>
+              <p>{text}</p>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <div class="tinted"><Network /></div>
+</Layout>
+
+<script>
+  import "../scripts/reveal";
+</script>
+
+<style>
+  /* The spans inside are added by the script, so they need :global. */
+  .tagline :global(.full) {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+
+  .tagline :global(.letters) {
+    position: relative;
+    display: grid;
+  }
+
+  .tagline :global(.row) {
+    grid-area: 1 / 1;
+  }
+
+  .tagline :global(.row span) {
+    opacity: 0;
+  }
+
+  .tagline :global(.row.shown span) {
+    opacity: 1;
+  }
+
+  .tagline :global(.caret) {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 2px;
+    height: 1.3em;
+    margin-left: 2px;
+    background: var(--navy);
+    transform: translateY(0.15em);
+  }
+
+  .tagline :global(.waiting .caret) {
+    animation: blink 1s steps(1) infinite;
+  }
+
+  @keyframes blink {
+    50%,
+    100% {
+      opacity: 0;
+    }
+  }
+
+  .about {
+    display: grid;
+    grid-template-columns: 1.1fr 1fr;
+    gap: 32px 64px;
+  }
+
+  .about p + p {
+    margin-top: 16px;
+  }
+
+  .about p {
+    font-size: 1.1875rem;
+  }
+
+  .stand {
+    margin-top: clamp(64px, 9vw, 128px);
+    background:
+      radial-gradient(40% 70% at 8% 20%, rgb(41 55 134 / 16%), transparent),
+      radial-gradient(45% 80% at 92% 85%, rgb(41 55 134 / 18%), transparent),
+      radial-gradient(35% 60% at 60% 10%, rgb(41 55 134 / 8%), transparent),
+      var(--tint);
+  }
+
+  .stand h2 {
+    text-align: center;
+  }
+
+  .values {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 32px;
+    margin-top: 56px;
+  }
+
+  .panel {
+    padding: 40px 32px 44px;
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    background: var(--white);
+    box-shadow: var(--shadow);
+    text-align: center;
+  }
+
+  .panel svg {
+    width: 72px;
+    margin-bottom: 20px;
+    fill: none;
+    stroke: var(--navy);
+    stroke-width: 1.3;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  h3 {
+    margin-bottom: 12px;
+    font-size: 1.1875rem;
+  }
+
+  .tinted {
+    border-top: 1px solid var(--line);
+  }
+
+  @media (max-width: 860px) {
+    .about,
+    .values {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
