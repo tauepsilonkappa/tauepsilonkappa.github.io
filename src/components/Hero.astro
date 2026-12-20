@@ -35,7 +35,7 @@ const { title, intro, photos } = Astro.props;
     <div class="photos">
       {
         photos.map(({ src, alt, landscape }) => (
-          <div class="polaroid">
+          <div class:list={["polaroid", { landscape }]}>
             <Image src={src} alt={alt} width={320} height={landscape ? 213 : 300} densities={[1, 2]} fit="cover" loading="eager" />
           </div>
         ))
@@ -224,8 +224,15 @@ const { title, intro, photos } = Astro.props;
     box-shadow: var(--shadow);
   }
 
+  /* Small photos load uncropped on high-resolution screens, so the shape is set here. */
   .polaroid img {
     width: 100%;
+    aspect-ratio: 16 / 15;
+    object-fit: cover;
+  }
+
+  .landscape img {
+    aspect-ratio: 3 / 2;
   }
 
   .polaroid:nth-child(1) {
@@ -244,6 +251,21 @@ const { title, intro, photos } = Astro.props;
     bottom: 0;
     left: 25%;
     transform: rotate(-2deg);
+  }
+
+  /* Two landscape photos on top are shorter, so move the third up to overlap them. */
+  .landscape + .landscape + .polaroid {
+    top: 38%;
+    bottom: auto;
+  }
+
+  /* Three landscape photos need less height. */
+  .photos:has(.landscape + .landscape + .landscape) {
+    aspect-ratio: 5 / 4;
+  }
+
+  .landscape + .landscape + .landscape {
+    top: 47.5%;
   }
 
   @media (max-width: 860px) {
