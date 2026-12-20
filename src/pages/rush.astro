@@ -41,6 +41,24 @@ const near = hills((x) => 8 + 4 * Math.sin(x / 15 + 2.4) + 1.5 * Math.sin(x / 6)
 
 // Left and top of each star, in percent.
 const stars = [[4, 12], [13, 20], [22, 8], [31, 20], [43, 10], [52, 26], [61, 7], [70, 18], [79, 9], [88, 28], [95, 14], [2, 54], [56, 48], [93, 50]];
+
+// Falling snow. Fixed pseudo-random values, so the page is the same on every build.
+const random = (i: number, n: number) => {
+  const x = Math.sin(i * 12.9898 + n * 78.233) * 43758.5453;
+  return x - Math.floor(x);
+};
+const flakes = Array.from({ length: 48 }, (_, i) => {
+  const size = [3, 4, 4, 6][Math.floor(random(i, 2) * 4)];
+  const duration = 9 + random(i, 3) * 9 - size; // bigger flakes are nearer, so they fall faster
+  return [
+    `left: ${(random(i, 1) * 100).toFixed(1)}%`,
+    `--size: ${size}px`,
+    `--drift: ${Math.round((random(i, 5) - 0.5) * 120)}px`,
+    `animation-duration: ${duration.toFixed(1)}s`,
+    // A negative delay starts each flake partway down, so snow is already falling on arrival.
+    `animation-delay: ${(-random(i, 4) * duration).toFixed(1)}s`,
+  ].join("; ");
+});
 ---
 
 <Layout title="Rush" description="Rush Tau Epsilon Kappa at the University of Michigan. See the rush events and how to join.">
@@ -77,6 +95,9 @@ const stars = [[4, 12], [13, 20], [22, 8], [31, 20], [43, 10], [52, 26], [61, 7]
         <path d={far} fill="#4a5cb0" />
         <path d={near} fill="#eaf1ff" />
       </svg>
+      <div class="snow" aria-hidden="true">
+        {flakes.map((style) => <i style={style} />)}
+      </div>
       <Pixel name="tree" class="tree one" />
       <Pixel name="tree" class="tree two" />
       <Pixel name="tree" class="tree three" />
@@ -305,6 +326,45 @@ const stars = [[4, 12], [13, 20], [22, 8], [31, 20], [43, 10], [52, 26], [61, 7]
     height: 240px;
   }
 
+  /* Snow falls in front of the hills, behind the text, Mario and the trees. */
+  .snow {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    container-type: size;
+  }
+
+  .snow i {
+    position: absolute;
+    top: 0;
+    width: var(--size);
+    height: var(--size);
+    background: #fff;
+    opacity: 0.85;
+    animation: fall linear infinite;
+  }
+
+  .snow i:nth-child(4n) {
+    background: #c9d4ff;
+  }
+
+  @keyframes fall {
+    from {
+      transform: translate(0, -12px);
+    }
+
+    to {
+      transform: translate(var(--drift), 100cqh);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .snow {
+      display: none;
+    }
+  }
+
   .tree {
     position: absolute;
     z-index: 1;
@@ -493,6 +553,10 @@ const stars = [[4, 12], [13, 20], [22, 8], [31, 20], [43, 10], [52, 26], [61, 7]
     }
 
     .tree.two {
+      display: none;
+    }
+
+    .snow i:nth-child(even) {
       display: none;
     }
 
