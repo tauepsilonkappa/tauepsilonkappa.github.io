@@ -1,41 +1,67 @@
 ---
 import type { ImageMetadata } from "astro";
 
-const files = import.meta.glob<{ default: ImageMetadata }>("../assets/companies/*.svg", { eager: true });
+const files = import.meta.glob<{ default: ImageMetadata }>("../assets/companies/*.{svg,webp}", { eager: true });
+// Logo files by name without folder or extension, e.g. "apple".
+const logos = new Map(Object.entries(files).map(([path, file]) => [path.replace(/^.*\/|\.\w+$/g, ""), file.default.src]));
 
-// `size` is the display width in px, tuned so the logos look evenly weighted.
+// `size` is the display width in px on desktop, tuned so the logos look evenly weighted.
+// The grid scales every logo by the same amount (`--scale`), so they stay balanced.
+// Listed strongest first: the top rows get the most attention.
 const companies = [
   { file: "apple", name: "Apple", size: 50 },
   { file: "google", name: "Google", size: 58 },
   { file: "microsoft", name: "Microsoft", size: 150 },
   { file: "meta", name: "Meta", size: 84 },
   { file: "amazon", name: "Amazon", size: 122 },
+  { file: "nasa", name: "NASA", size: 68 },
+  { file: "spacex", name: "SpaceX", size: 150 },
   { file: "netflix", name: "Netflix", size: 120 },
   { file: "goldman-sachs", name: "Goldman Sachs", size: 108 },
-  { file: "spacex", name: "SpaceX", size: 150 },
-  { file: "jpmorgan-chase", name: "JPMorgan Chase", size: 168 },
-  { file: "adobe", name: "Adobe", size: 126 },
+  { file: "jpmorgan-chase", name: "JPMorgan Chase", size: 150 },
+  { file: "bcg", name: "Boston Consulting Group", size: 58 },
   { file: "blackrock", name: "BlackRock", size: 146 },
+  { file: "blackstone", name: "Blackstone", size: 128 },
+  { file: "openai", name: "OpenAI", size: 124 },
+  { file: "uber", name: "Uber", size: 105 },
+  { file: "airbnb", name: "Airbnb", size: 109 },
+  { file: "disney", name: "Disney", size: 95 },
+  { file: "adobe", name: "Adobe", size: 126 },
+  { file: "intel", name: "Intel", size: 94 },
+  { file: "amd", name: "AMD", size: 125 },
+  { file: "cisco", name: "Cisco", size: 84 },
   { file: "IBM", name: "IBM", size: 96 },
-  { file: "deloitte", name: "Deloitte", size: 130 },
-  { file: "paypal", name: "PayPal", size: 62 },
   { file: "bloomberg", name: "Bloomberg", size: 138 },
+  { file: "american-express", name: "American Express", size: 58 },
+  { file: "balyasny", name: "Balyasny", size: 88 },
+  { file: "boeing", name: "Boeing", size: 128 },
+  { file: "mit-lincoln-lab", name: "MIT Lincoln Laboratory", size: 114 },
+  { file: "general-dynamics", name: "General Dynamics", size: 124 },
+  { file: "rocket-lab", name: "Rocket Lab", size: 132 },
   { file: "capital-one", name: "Capital One", size: 128 },
-  { file: "datadog", name: "Datadog", size: 62 },
+  { file: "bank-of-america", name: "Bank of America", size: 110 },
+  { file: "nasdaq", name: "Nasdaq", size: 132 },
+  { file: "deloitte", name: "Deloitte", size: 130 },
+  { file: "ey", name: "EY", size: 60 },
+  { file: "kpmg", name: "KPMG", size: 97 },
+  { file: "paypal", name: "PayPal", size: 62 },
   { file: "servicenow", name: "ServiceNow", size: 150 },
+  { file: "datadog", name: "Datadog", size: 62 },
+  { file: "coca-cola", name: "Coca-Cola", size: 109 },
+  { file: "toyota", name: "Toyota", size: 74 },
+  { file: "general-motors", name: "General Motors", size: 58 },
   { file: "ford", name: "Ford", size: 124 },
-  { file: "draftkings", name: "DraftKings", size: 116 },
+  { file: "exxonmobil", name: "ExxonMobil", size: 141 },
   { file: "siemens", name: "Siemens", size: 150 },
-  { file: "att", name: "AT&T", size: 46 },
   { file: "walmart", name: "Walmart", size: 66 },
   { file: "p-g", name: "Procter & Gamble", size: 96 },
-  { file: "home-depot", name: "The Home Depot", size: 66 },
-  { file: "openai", name: "OpenAI", size: 124 },
-  { file: "blackstone", name: "Blackstone", size: 128 },
-  { file: "ey", name: "EY", size: 60 },
-  { file: "nasdaq", name: "Nasdaq", size: 132 },
-  { file: "rocket-lab", name: "Rocket Lab", size: 132 },
-].map((c) => ({ ...c, src: files[`../assets/companies/${c.file}.svg`].default.src }));
+  { file: "att", name: "AT&T", size: 46 },
+  { file: "united-airlines", name: "United Airlines", size: 133 },
+].map((c) => {
+  const src = logos.get(c.file);
+  if (!src) throw new Error(`No logo file for ${c.name} in src/assets/companies`);
+  return { ...c, src };
+});
 ---
 
 <section class="section wrap">
@@ -44,7 +70,7 @@ const companies = [
     {
       companies.map(({ name, size, src }) => (
         <li>
-          <img src={src} alt={name} style={`width: ${size}px`} loading="lazy" />
+          <img src={src} alt={name} style={`--size: ${size}`} loading="lazy" />
         </li>
       ))
     }
@@ -60,11 +86,17 @@ const companies = [
     text-align: center;
   }
 
+  /* Rows are centered, so a part-filled last row sits in the middle. */
   ul {
-    display: grid;
-    grid-template-columns: repeat(5, 1fr);
-    gap: 28px 24px;
-    margin: 56px 0 0;
+    --cols: 8;
+    --gap: 8px;
+    --scale: 0.88;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px var(--gap);
+    max-width: 1110px;
+    margin: 56px auto 0;
     padding: 0;
     list-style: none;
   }
@@ -73,22 +105,46 @@ const companies = [
     display: grid;
     grid-template-rows: 100%;
     place-items: center;
-    height: 88px;
+    flex: 0 0 calc((100% - (var(--cols) - 1) * var(--gap)) / var(--cols));
+    height: 76px;
+    /* Some logo files have tall white margins; keep them from covering the row above. */
+    overflow: clip;
+  }
+
+  img {
+    width: calc(var(--size) * var(--scale) * 1px);
+    max-width: 100%;
+  }
+
+  @media (max-width: 1180px) {
+    ul {
+      --cols: 6;
+      max-width: 860px;
+    }
   }
 
   @media (max-width: 860px) {
     ul {
-      grid-template-columns: repeat(3, 1fr);
+      --cols: 4;
+      --gap: 8px;
+      --scale: 0.79;
+      row-gap: 8px;
     }
 
-    img {
-      max-width: 100%;
+    li {
+      height: 64px;
     }
   }
 
   @media (max-width: 480px) {
     ul {
-      grid-template-columns: repeat(2, 1fr);
+      --gap: 6px;
+      --scale: 0.62;
+      row-gap: 4px;
+    }
+
+    li {
+      height: 52px;
     }
   }
 </style>

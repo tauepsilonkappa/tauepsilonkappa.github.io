@@ -148,7 +148,13 @@ const values = [
           const [from, to] = typing ? [0, 1] : [1, 0];
           const running = spans.map((span, i) => {
             const offset = (typing ? i : count - 1 - i) / count;
-            return span.animate([{ opacity: from }, { opacity: from, offset }, { opacity: to, offset }, { opacity: to }], timing);
+            // Each letter switches at once at `offset`. A step easing does this without two
+            // keyframes at the same offset: Safari merges those into a slow fade.
+            const keyframes =
+              offset === 0
+                ? [{ opacity: to }, { opacity: to }]
+                : [{ opacity: from, easing: "step-end" }, { opacity: to, offset }, { opacity: to }];
+            return span.animate(keyframes, timing);
           });
           const stops = spans.map((_, i) => ({
             transform: after(spans, typing ? i : count - 2 - i),

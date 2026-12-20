@@ -19,19 +19,63 @@ interface Event {
   art: ImageMetadata;
   /** For example "Tue, Jan 19". Leave it out to show "Date TBA". */
   date?: string;
+  /** For example "6:30–8:30pm". */
+  time?: string;
+  /** Where it is, for example "Weiser 260". */
+  place?: string;
 }
 
-// The rush schedule, in order. Add a `date` to each event once it is set.
+// The rush schedule, in date order. Add a `date`, `time` and `place` to each event once set.
 const events: Event[] = [
-  { name: "Winterfest North", art: kirby, text: "Find our table on North Campus and say hi." },
-  { name: "Winterfest Central", art: pikachu, text: "Find our table on Central Campus and say hi." },
-  { name: "Info Session", art: isabelle, text: "Learn what TEK is about and how rush works." },
-  { name: "DEI Panel", art: yoshi, text: "Hear from members about diversity, equity, and inclusion." },
-  { name: "Meet & Greet #1", art: friends, text: "Hang out with the brothers and get to know us." },
-  { name: "Meet & Greet #2", art: donkeyKong, text: "Another chance to hang out and ask us anything." },
+  {
+    name: "Winterfest Central",
+    art: pikachu,
+    text: "Find our table by the Union and say hi.",
+    date: "Thu, Jan 14",
+    time: "4–7pm",
+    place: "Michigan Union",
+  },
+  {
+    name: "Info Session",
+    art: isabelle,
+    text: "Learn what TEK is about and how rush works.",
+    date: "Fri, Jan 15",
+    time: "6–8pm",
+    place: "Weiser 260",
+  },
+  {
+    name: "Meet & Greet #1",
+    art: friends,
+    text: "Hang out with the brothers and get to know us.",
+    date: "Tue, Jan 19",
+    time: "6:30–8:30pm",
+    place: "Weiser 260",
+  },
+  {
+    name: "Meet & Greet #2",
+    art: donkeyKong,
+    text: "Another chance to hang out and ask us anything.",
+    date: "Wed, Jan 20",
+    time: "6:30–8:30pm",
+    place: "CCCB",
+  },
+  // Optional. Expected Thu, Jan 21, 6–7:30pm, Leinweber CSI Building, but not confirmed for 2027.
+  {
+    name: "UMSI Winter Student Org Fair",
+    art: kirby,
+    text: "Stop by our table at the UMSI student org fair and say hi.",
+  },
+  {
+    name: "DEI Panel",
+    art: yoshi,
+    text: "Hear from members about diversity, equity, and inclusion.",
+    date: "Fri, Jan 22",
+    time: "6–7:30pm",
+    place: "Union 221",
+  },
   { name: "Applications Due", art: bowser, text: "Submit your application!" },
 ];
-const datesSet = events.every(({ date }) => date);
+const someDatesSet = events.some(({ date }) => date);
 
 // Stepped hills, drawn as one path on a 160 by 30 grid.
 const hills = (height: (x: number) => number) =>
@@ -41,6 +85,24 @@ const near = hills((x) => 8 + 4 * Math.sin(x / 15 + 2.4) + 1.5 * Math.sin(x / 6)
 
 // Left and top of each star, in percent.
 const stars = [[4, 12], [13, 20], [22, 8], [31, 20], [43, 10], [52, 26], [61, 7], [70, 18], [79, 9], [88, 28], [95, 14], [2, 54], [56, 48], [93, 50]];
+
+// Falling snow. Fixed pseudo-random values, so the page is the same on every build.
+const random = (i: number, n: number) => {
+  const x = Math.sin(i * 12.9898 + n * 78.233) * 43758.5453;
+  return x - Math.floor(x);
+};
+const flakes = Array.from({ length: 48 }, (_, i) => {
+  const size = [3, 4, 4, 6][Math.floor(random(i, 2) * 4)];
+  const duration = 9 + random(i, 3) * 9 - size; // bigger flakes are nearer, so they fall faster
+  return [
+    `left: ${(random(i, 1) * 100).toFixed(1)}%`,
+    `--size: ${size}px`,
+    `--drift: ${Math.round((random(i, 5) - 0.5) * 120)}px`,
+    `animation-duration: ${duration.toFixed(1)}s`,
+    // A negative delay starts each flake partway down, so snow is already falling on arrival.
+    `animation-delay: ${(-random(i, 4) * duration).toFixed(1)}s`,
+  ].join("; ");
+});
 ---
 
 <Layout title="Rush" description="Rush Tau Epsilon Kappa at the University of Michigan. See the rush events and how to join.">
@@ -62,13 +124,14 @@ const stars = [[4, 12], [13, 20], [22, 8], [31, 20], [43, 10], [52, 26], [61, 7]
               ))}
             </div>
           </div>
+          <p>Come meet us at our winter rush events!</p>
           <p>
             We welcome freshmen and sophomores from every major.
-            {!datesSet && " Follow us on Instagram to hear when winter rush dates are set!"}
+            {!someDatesSet && " Follow us on Instagram to hear when winter rush dates are set!"}
           </p>
           <div class="actions">
             <a class="press red" href="https://www.instagram.com/tekumich/" data-goatcounter-click="rush-follow-instagram">Follow @tekumich</a>
-            <a class="press" href="mailto:tauepsilonkappa@umich.edu" data-goatcounter-click="rush-ask-question">Ask a question</a>
+            <a class="press" href="https://docs.google.com/forms/d/e/1FAIpQLSfUjE3rD8afHqukuFP7Yyp_XkhBpzaC5xmRAio9J-nQWxoTeA/viewform" data-goatcounter-click="rush-interest-form">Interest form</a>
           </div>
         </div>
         <Image class="hero-art" src={flying} alt="Raccoon Mario flying with one arm raised" width={440} densities={[1, 2]} loading="eager" />
@@ -77,6 +140,9 @@ const stars = [[4, 12], [13, 20], [22, 8], [31, 20], [43, 10], [52, 26], [61, 7]
         <path d={far} fill="#4a5cb0" />
         <path d={near} fill="#eaf1ff" />
       </svg>
+      <div class="snow" aria-hidden="true">
+        {flakes.map((style) => <i style={style} />)}
+      </div>
       <Pixel name="tree" class="tree one" />
       <Pixel name="tree" class="tree two" />
       <Pixel name="tree" class="tree three" />
@@ -85,12 +151,10 @@ const stars = [[4, 12], [13, 20], [22, 8], [31, 20], [43, 10], [52, 26], [61, 7]
     <section class="map wrap" id="schedule">
       <h2>Select a stage</h2>
       <p class="note">
-        {datesSet
-          ? "Come meet us at our winter rush events!"
-          : "Come meet us at our winter rush events! Dates have not been set yet."}
+        {"Questions? Email tauepsilonkappa@umich.edu or message @tekumich on Instagram! More dates coming soon."}
       </p>
       <ol>
-        {events.map(({ name, text, art, date }, i) => (
+        {events.map(({ name, text, art, date, time, place }, i) => (
           <li>
             <div class="stand">
               <Image src={art} alt="" width={220} densities={[1, 2]} />
@@ -101,6 +165,7 @@ const stars = [[4, 12], [13, 20], [22, 8], [31, 20], [43, 10], [52, 26], [61, 7]
               <h3>{name}</h3>
               <p class="text">{text}</p>
               <p class="date">{date ?? "Date TBA"}</p>
+              {(time || place) && <p class="where">{[time, place].filter(Boolean).join(" · ")}</p>}
             </div>
           </li>
         ))}
@@ -263,6 +328,10 @@ const stars = [[4, 12], [13, 20], [22, 8], [31, 20], [43, 10], [52, 26], [61, 7]
     text-wrap: pretty;
   }
 
+  .copy p + p {
+    margin-top: 8px;
+  }
+
   .actions {
     display: flex;
     flex-wrap: wrap;
@@ -303,6 +372,45 @@ const stars = [[4, 12], [13, 20], [22, 8], [31, 20], [43, 10], [52, 26], [61, 7]
     inset: auto 0 -1px;
     width: 100%;
     height: 240px;
+  }
+
+  /* Snow falls in front of the hills, behind the text, Mario and the trees. */
+  .snow {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    container-type: size;
+  }
+
+  .snow i {
+    position: absolute;
+    top: 0;
+    width: var(--size);
+    height: var(--size);
+    background: #fff;
+    opacity: 0.85;
+    animation: fall linear infinite;
+  }
+
+  .snow i:nth-child(4n) {
+    background: #c9d4ff;
+  }
+
+  @keyframes fall {
+    from {
+      transform: translate(0, -12px);
+    }
+
+    to {
+      transform: translate(var(--drift), 100cqh);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .snow {
+      display: none;
+    }
   }
 
   .tree {
@@ -453,6 +561,12 @@ const stars = [[4, 12], [13, 20], [22, 8], [31, 20], [43, 10], [52, 26], [61, 7]
     font: 0.75rem/1.3 var(--pixel);
   }
 
+  .where {
+    margin-top: 8px;
+    color: var(--navy);
+    font-weight: 600;
+  }
+
   @media (max-width: 1100px) {
     ol {
       grid-template-columns: 1fr 1fr;
@@ -493,6 +607,10 @@ const stars = [[4, 12], [13, 20], [22, 8], [31, 20], [43, 10], [52, 26], [61, 7]
     }
 
     .tree.two {
+      display: none;
+    }
+
+    .snow i:nth-child(even) {
       display: none;
     }
 
