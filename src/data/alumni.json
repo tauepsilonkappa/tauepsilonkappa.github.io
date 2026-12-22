@@ -640,6 +640,16 @@
     "linkedin": "https://www.linkedin.com/in/kathrynpnichols/"
   },
   {
+    "id": "molly-rich",
+    "name": "Molly Rich",
+    "class": "gamma",
+    "role": "",
+    "company": "",
+    "degree": "Computer Science '26",
+    "photo": "../assets/people/MollyRich.webp",
+    "linkedin": "https://www.linkedin.com/in/molly-rich-8ab403294?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=ios_app"
+  },
+  {
     "id": "tim-smith",
     "name": "Tim Smith",
     "class": "gamma",
