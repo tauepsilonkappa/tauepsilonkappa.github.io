@@ -640,6 +640,16 @@
     "linkedin": "https://www.linkedin.com/in/kathrynpnichols/"
   },
   {
+    "id": "molly-rich",
+    "name": "Molly Rich",
+    "class": "gamma",
+    "role": "",
+    "company": "",
+    "degree": "Computer Science '26",
+    "photo": "../assets/people/MollyRich.webp",
+    "linkedin": "https://www.linkedin.com/in/molly-rich-8ab403294?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=ios_app"
+  },
+  {
     "id": "tim-smith",
     "name": "Tim Smith",
     "class": "gamma",
@@ -748,6 +758,76 @@
     "degree": "BA Economics '26",
     "photo": "../assets/people/HaleyRobinson-cropped.webp",
     "linkedin": "https://www.linkedin.com/in/haley-robinson-/"
+  },
+  {
+    "id": "chloe-emch",
+    "name": "Chloe Emch",
+    "class": "beta",
+    "role": "Software Manager",
+    "company": "Procter & Gamble",
+    "degree": "BS UX Design '25",
+    "photo": "../assets/people/ChloeEmch-square.webp",
+    "linkedin": "https://www.linkedin.com/in/chloe-emch/"
+  },
+  {
+    "id": "davis-rule",
+    "name": "Davis Rule",
+    "class": "beta",
+    "role": "Software Engineer",
+    "company": "Datadog",
+    "degree": "BS Computer Science '24",
+    "photo": "../assets/people/DavisRule-square.webp",
+    "linkedin": "https://www.linkedin.com/in/davis-rule/"
+  },
+  {
+    "id": "maggie-holman",
+    "name": "Maggie Holman",
+    "class": "beta",
+    "role": "IT Operations Manager",
+    "company": "Procter & Gamble",
+    "degree": "BS Computer Science '26",
+    "photo": "../assets/people/MaggieHolman-square.webp",
+    "linkedin": "https://www.linkedin.com/in/maggie-holman-3421b226a/"
+  },
+  {
+    "id": "declan-coyle",
+    "name": "Declan Coyle",
+    "class": "beta",
+    "role": "Sales Development Representative",
+    "company": "Salesforce",
+    "degree": "BBA '25",
+    "photo": "../assets/people/DeclanCoyle-hd.webp",
+    "linkedin": "https://www.linkedin.com/in/declan-coyle-282516221/"
+  },
+  {
+    "id": "samuel-ilivicky",
+    "name": "Samuel Ilivicky",
+    "class": "beta",
+    "role": "Sales and Trading Analyst",
+    "company": "TD Securities",
+    "degree": "BS Computer Science '25",
+    "photo": "../assets/people/SamuelIlivicky-square.webp",
+    "linkedin": "https://www.linkedin.com/in/samilivicky/"
+  },
+  {
+    "id": "aaron-hsu",
+    "name": "Aaron Hsu",
+    "class": "beta",
+    "role": "AI & Data Engineer",
+    "company": "Deloitte",
+    "degree": "BS Computer Science '25",
+    "photo": "../assets/people/AaronHsu-square.webp",
+    "linkedin": "https://www.linkedin.com/in/aaronhsu7/"
+  },
+  {
+    "id": "bella-kressaty",
+    "name": "Bella Kressaty",
+    "class": "beta",
+    "role": "Data Analyst",
+    "company": "Detroit Land Bank Authority",
+    "degree": "BS Urban Technology '25",
+    "photo": "../assets/people/BellaKressaty.webp",
+    "linkedin": "https://www.linkedin.com/in/isabella-kressaty-880036260/"
   },
   {
     "id": "andrew-wang",

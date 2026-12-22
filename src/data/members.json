@@ -81,15 +81,6 @@
     "linkedin": "https://www.linkedin.com/in/bowie-cooper-b60328294/"
   },
   {
-    "id": "molly-rich",
-    "name": "Molly Rich",
-    "class": "gamma",
-    "major": "Computer Science",
-    "year": "Senior",
-    "photo": "../assets/people/MollyRich.webp",
-    "linkedin": "https://www.linkedin.com/in/molly-rich-8ab403294?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=ios_app"
-  },
-  {
     "id": "anuj-arora",
     "name": "Anuj Arora",
     "class": "delta",
@@ -812,6 +803,7 @@
     "class": "iota",
     "major": "Chemical Engineering & Economics",
     "year": "Sophomore",
+    "photo": "../assets/people/ArabellaChua.webp",
     "linkedin": "https://www.linkedin.com/in/arabellachuajunqi/"
   },
   {
@@ -829,6 +821,7 @@
     "class": "iota",
     "major": "Data Science & Statistics",
     "year": "Sophomore",
+    "photo": "../assets/people/FinleyChen.webp",
     "linkedin": "https://www.linkedin.com/in/finleyschen/"
   },
   {
@@ -870,6 +863,7 @@
     "class": "iota",
     "major": "Data Science",
     "year": "Sophomore",
+    "photo": "../assets/people/NathanielBrunett.webp",
     "linkedin": "https://www.linkedin.com/in/nathaniel-brunett-629559370/"
   },
   {
@@ -886,6 +880,7 @@
     "class": "iota",
     "major": "Industrial & Operations Engineering & Sociology",
     "year": "Sophomore",
+    "photo": "../assets/people/MinAung.webp",
     "linkedin": "https://www.linkedin.com/in/min-aung-7a34a5338/"
   },
   {
@@ -894,6 +889,7 @@
     "class": "iota",
     "major": "Biopsychology, Cognition & Neuroscience",
     "year": "Freshman",
+    "photo": "../assets/people/CharlotteKupferberg-brightened3.webp",
     "linkedin": "https://www.linkedin.com/in/charlotte-kupferberg-86b039358/"
   },
   {
@@ -910,7 +906,7 @@
     "class": "iota",
     "major": "Data Science",
     "year": "Freshman",
-    "photo": "../assets/people/BrandenZhao-unedited.webp",
+    "photo": "../assets/people/BrandenZhao-new.webp",
     "linkedin": "https://www.linkedin.com/in/branden-zhao/"
   },
   {
